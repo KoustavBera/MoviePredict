@@ -1,0 +1,38 @@
+# Local Python environments and tooling
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+.ipynb_checkpoints/
+/.coverage
+/htmlcov/
+/build/
+/dist/
+
+# Local credentials and editor metadata
+/.env
+/.env.*
+/.streamlit/secrets.toml
+/.idea/
+/.vscode/
+.DS_Store
+
+# Official MovieLens releases in their canonical and downloaded locations
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/ml-1m/
+/ml-1m.zip
+/ml-latest-small/
+/ml-latest-small.zip
+
+# Local experiment outputs
+/results/*
+!/results/.gitkeep
+/figures/*
+!/figures/.gitkeep

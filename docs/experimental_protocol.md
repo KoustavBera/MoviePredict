@@ -1,0 +1,68 @@
+# Proposed experimental protocol
+
+**Status**  
+Phase 1 proposal. Validate feasibility in Phase 2 and freeze the benchmark protocol and configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory.
+
+## 1. Data preparation and chronology
+
+1. Acquire or reuse the official release and record its identifier, archive hash, input file hashes, and source URL. Use Latest Small for development and 1M for formal evaluation. See the [data guide](../data/README.md).
+2. Normalize ratings to `event_id, user_id, movie_id, rating, timestamp` and movies to `movie_id, title, genres`. Store IDs and UTC Unix seconds as integers, ratings as numeric values, and genres as a list. Write a manifest for source format and encoding, rating scale, validation counts, and the event and metadata fingerprints. Validate nulls, identifier ranges, rating increments, timestamps, duplicate records, and the movie join.
+3. Collapse exact duplicate events and count them. Preserve ratings of a pair recorded at different timestamps. Stop preparation on conflicting ratings for the same user, movie, and timestamp until a deterministic resolution is documented. Retain valid rating events with missing movie metadata using a missing-metadata indicator and record the count. Create stable event keys from normalized event fields.
+4. Sort events globally by time and group equal timestamps. Pick two distinct boundaries between groups. Select the pair that minimizes the sum of absolute differences from the target cumulative counts of 70% and 80% of events. Break ties by the earliest first boundary and then the earliest second boundary. Require all three partitions to be nonempty. Store the achieved rates, cutoff timestamps, and event fingerprints in the split manifest.
+5. Enforce `max(train.time) < min(validation.time)` and `max(validation.time) < min(test.time)`. Run disjointness and repeatability checks and reuse the same dataset-specific manifest for all comparable models. Inspect aggregate split structure, cohort sizes, and candidate eligibility in Phase 2. Keep test relevance labels and model outcomes outside the development workflow.
+
+## 2. Information available to models
+
+- Use a frozen training snapshot for both validation and test. Fit the selected parameters on the original training split for final evaluation. Withhold validation interactions from final model fitting, histories, and the candidate catalog. This design evaluates a fixed recommender over later periods, with no between-window updates.
+- Fit rating histories, embeddings, ID encodings, normalization, vocabularies, popularity counts, and aggregates on training data. Only use released title and genre fields for movies observed in the relevant training history. Their reconstructed values may differ from those that were historically available. Treat this as a limitation and use a rating-only sensitivity comparison where feasible.
+- For models that require one rating per user–movie matrix cell, use the most recent rating in the permitted training history. Preserve the full event stream for splitting, event-based features, and rating evaluation.
+- When an interaction is a supervised training row, derive each interaction-dependent feature from training events with timestamps strictly earlier than the target timestamp. Process all events at the same timestamp against the same prior state. Use the full frozen training snapshot for the validation and test transforms. M4 and M5 use identical feature tables. Exclude IDs from an encoder's fitted vocabulary until they occur in its permitted history.
+- Build candidates, masks, and common subsets once per split or scenario. The evaluator may use holdout labels only when computing outcomes or eligibility denominators for the specified task. Labels for candidates never become input features. Stacking, if added, requires time-ordered out-of-fold training predictions.
+
+## 3. Rating prediction
+
+Predict the explicit rating for each observed user–movie event in the held-out window. The target rating and other held-out interactions are unavailable to the model. Clip finite predictions to the documented rating range of the release before computing errors. For `n` evaluated events, MAE is the mean absolute error and RMSE is the square root of the mean squared error. Pool errors over events and use RMSE for model selection. Report the number of events and distinct users for all results, including each cohort.
+
+Use the same fallback for any unsupported or non-finite rating score. A known movie uses its training item mean shrunk toward the training global mean. For an unknown movie and known user, use the analogously shrunk user mean. With no applicable history, use the training global mean. Predefine shrinkage for the shared fallback in configuration using training or validation only. Record native and fallback prediction counts by cohort. An algorithm without a rating score, such as the planned M1, has no rating metric.
+
+## 4. Top-K recommendation
+
+- **Query and candidates.** Make one query per user with interactions in a holdout window. The reported metrics therefore describe users who submit ratings in that window. Use the full catalog of movie IDs observed in training, excluding items the user rated in training. Apply the same history and catalog to validation and test. With a cold user there is no seen-item exclusion. Candidate sets may be scored in chunks as long as the ranking and tie rule are equivalent to scoring them all at once.
+- **Relevance.** For each query, each unique candidate the user rated at least 4.0 once in that window counts as a binary relevant item. Other candidates have zero observed relevance for these metrics. Missing feedback gives no evidence of dislike. Exclude queries with zero reachable positives from the accuracy averages. Publish the numbers of holdout users, candidate-bearing users, eligible users, and positive user–item pairs excluded because a movie was seen in training or outside the catalog.
+- **Scoring and ties.** Sort by descending score and break ties by ascending canonical movie ID. If a model cannot score any candidates for a query, rank by training item popularity. When a model can score only some of a query's candidates, place unsupported or non-finite scores after finite native scores and order those fallback candidates by descending popularity, then movie ID. Log full-query and candidate-level fallback frequencies. Score holdout items and unobserved candidates under the same rules.
+- **Cutoffs.** Report K = 5, 10, and 20. Use NDCG@10 to select ranking configurations. Return up to K distinct items and report underfilled query counts.
+
+Let `R` be the number of reachable relevant items for an eligible query and `h` be the number among the returned top K. Calculate the following per user and take the arithmetic mean over the same eligible users for each model.
+
+| Metric | Definition |
+| --- | --- |
+| Precision@K | `h / K`, treating unfilled slots as misses. |
+| Recall@K | `h / R`. |
+| NDCG@K | Sum `1 / log2(rank + 1)` over relevant items in the returned list, divided by the ideal sum for relevant items at ranks 1 through `min(K, R)`. |
+| Hit Rate@K | Mean of the per-user indicator that `h > 0`. |
+
+Catalog coverage@K is the share of the training catalog recommended at least once across **all** queries with nonempty candidates, including users without a reachable positive. Report that query count and the numerator and denominator. If the requisite catalog or cohort is empty, mark its metric unavailable and record the reason.
+
+## 5. Robustness and comparability
+
+- **Natural cold start.** Using training presence only, report four disjoint rating cohorts for each model. These comprise both entities seen, unknown user only, unknown movie only, and both unknown. Give metric denominators and fallback rates, including when a movie or user's first observed rating was after the cutoff. In ranking, report metrics separately for known and unknown users with reachable positives. Cold movies are outside the primary candidate set, so report their held-out positive counts and reachability. An auxiliary cold-item ranking benchmark requires a defensible availability rule and its own protocol.
+- **Sparsity.** Derive nested 100%, 50%, and 25% training retention levels from one seeded ordering of stable training event IDs. Keep the original time split and recalculate training-derived features and statistics at each retention level. For rating robustness, use a common subset with both entities seen at the smallest retention level. For ranking robustness, use the catalog observed at the smallest retention level, apply the original training seen-item mask in the evaluator for all levels, and use the same eligible users with histories at every level. Compare every retention level against the full-data model re-evaluated on that common subset. Report retained interactions, realized matrix density (unique observed user–movie pairs divided by user count × movie count, using the original training entity universe), cohort attrition, and metrics. Reuse validation-selected full-training hyperparameters across levels to isolate the effect of observed data quantity.
+- **Selection.** Predeclare the search space, trial order, objective, and CPU and time budget. Use up to 12 validation trials per tunable model and task as a provisional cap, counting failures and timeouts against it. Record the actual search, selected settings, and failed trials. Use the predeclared trial order to break exact validation ties. When a model has independently selected rating and ranking configurations, give them separate identifiers. Treat M0 as the common baseline. Choose any single hybrid comparator on validation and freeze M7's components, normalization and weights there before test evaluation.
+- **Variability.** Use seed 42 during selection and, where practical, seeds 42, 43, and 44 for final stochastic fits with frozen hyperparameters. Use seed 42 for the fixed training-thinning order. Report per-seed scores and their mean and sample standard deviation, with the completed run count and failure reasons. Where practical, quantify uncertainty for predefined model comparisons using a paired user-level bootstrap over a shared evaluation cohort. Report bootstrap settings and distinguish this uncertainty from between-seed variation.
+
+## 6. Resource limits and reproducibility
+
+- Use a shared CPU-only benchmark machine and a common thread cap. Select the cap, wall-clock ceiling, memory ceiling, and batch sizes after a training and validation pilot, before test evaluation. Use sparse matrices, bounded candidate batches, and cached training-derived features where useful. Keep the candidate policy constant when optimizing scheduling. Any sampled-candidate comparison requires a separate protocol applied identically to all included models. Log budget failures and incomplete runs explicitly.
+- Measure wall-clock durations for data loading, feature preparation, model fitting, and inference separately. Training time includes fitting any model-specific preprocessing. Log shared feature generation separately from model fit and identify which pipelines require it. Inference covers scoring plus fallback logic and, for ranking, top-K selection. Keep disk I/O and metric aggregation separate and record the number of rated events, queries, and scored candidates used in timings. Use common batching and warm-up rules and report medians across repeat timing passes where feasible.
+- Write each run to a distinct `results/<run_id>/`. Archive the resolved settings, dataset and split fingerprints, any scenario and candidate configuration, exact Python and dependency versions, code revision or source fingerprint, seeds, OS, CPU, RAM, thread settings, timing units, and completion status. Save metric records in CSV and JSON with the model variant, task, split, cohort, metric, K if applicable, sample counts, and missing-value reason. Record the aggregation and figure generation commands and connect paper figures to saved runs.
+
+## 7. Decisions to review before the benchmark
+
+| Risk or open question | Review and proposed response |
+| --- | --- |
+| Timestamp cutoffs and temporal drift | Verify that the 70:10:20 target gives usable time windows and adequate cohort sizes. Check timestamp concentration and volume drift before freezing. |
+| Feature leakage and retrospective metadata | Test strict-past features, timestamp ties, and the train-only metadata mask. Check whether title and genres warrant the planned sensitivity comparison. |
+| Ranking target and exposure bias | Inspect candidate eligibility and exclusion rates. Confirm 4.0 and K choices using development and validation. MovieLens records submitted ratings, so precision and recall refer to observed positives within this candidate policy. |
+| Cold movies and user selection | Check natural cohort sizes and whether the release can support a defensible historical availability proxy for an auxiliary cold-item ranking benchmark. The main 1M dataset selects active users, which can limit cold-start generalizability. |
+| Unequal information and resource access | Freeze model feature access and task-specific objectives, then set fair CPU budgets after the pilot. Report budget failures and common-input ablations where needed for an algorithm-only claim. |
+| Robustness estimates and uncertainty | Validate that the smallest retained sample leaves enough common users and items. Freeze uncertainty settings before the benchmark and label underpowered or exploratory comparisons. |

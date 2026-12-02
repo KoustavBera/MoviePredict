@@ -1,0 +1,2 @@
+# Use the CPU wheel index on supported platforms. See the README.
+torch>=2.4,<3

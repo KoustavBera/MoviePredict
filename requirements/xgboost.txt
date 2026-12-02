@@ -1,0 +1,3 @@
+# Use the smaller CPU-only distribution where supported.
+xgboost-cpu>=2.1,<4; (platform_system == "Linux" and platform_machine == "x86_64") or (platform_system == "Windows" and platform_machine == "AMD64")
+xgboost>=2.1,<4; (platform_system != "Linux" or platform_machine != "x86_64") and (platform_system != "Windows" or platform_machine != "AMD64")
