@@ -18,12 +18,13 @@ Review each phase before starting the next. Use MovieLens Latest Small for devel
 | MovieLens Latest Small | 70,585 | 10,084 | 20,167 | 19,296 (95.7%) |
 | MovieLens 1M | 700,148 | 100,020 | 200,041 | 115,137 (57.6%) |
 
-The 1M validation window spans roughly ten days. Its test window runs from December 2000 to February 2003. Preserve separate warm-start and cold-start reporting for this split. In the two test windows, 5,147 Latest Small pairs and 137 1M pairs involve movies outside the training catalog. These structural counts include all ratings. Phase 3 will compute threshold-based ranking eligibility and review the catalog rule before the benchmark protocol is frozen.
+The 1M validation window spans roughly ten days. Its test window runs from December 2000 to February 2003. Preserve separate warm-start and cold-start reporting for this split. In the two test windows, 5,147 Latest Small pairs and 137 1M pairs involve movies outside the training catalog. These structural counts include all ratings. Review the catalog rule again during the 1M training and validation pilot before freezing the benchmark protocol.
 
 ## Phase 3 — Evaluation harness and baselines
 
-- **Deliverables** include the shared model and evaluation contracts, candidate definition, metrics, fallbacks, run logging, and M0 through M3. Document the mathematical formulations and important implementation choices.
-- **Acceptance** requires a scripted smoke run on Latest Small. Hand-computable tests verify rating and ranking metrics, candidate masking, fallback behavior, ties, and empty cases. Independent model runs use the same split and evaluation fingerprints and emit matching output schemas. Compare on validation during development.
+- **Status** complete. The installed validation command ran M0 through M3 on the same MovieLens Latest Small split. It saved applicable rating and ranking metrics in CSV and JSON, along with workload fingerprints, timings, cohort counts, and fallback diagnostics. [Reproduction instructions](README.md#evaluate-the-baselines) · [Model formulas](docs/baseline_models.md)
+- **Verification** covered hand-computable metrics, candidate masking, fallbacks, ties, empty cohorts, and input fingerprint checks. A standalone M0 run reproduced the full run's M0 metrics and evaluation fingerprint.
+- **Validation finding** All 84 validation users had a reachable positive at the 4.0 threshold. Of those, 69 were unseen in training and received the same popularity ranking from all four models. The training catalog excluded 794 positive user–movie pairs. Use the warm and cold cohort results when interpreting aggregate scores from this development split.
 
 ## Phase 4 — Supervised, neural, and hybrid models
 

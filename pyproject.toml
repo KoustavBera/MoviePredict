@@ -12,10 +12,13 @@ dependencies = [
     "pandas>=2.2,<3",
     "scipy>=1.13,<2",
     "matplotlib>=3.8,<4",
+    "scikit-learn>=1.5,<2",
+    "threadpoolctl>=3.5,<4",
 ]
 
 [project.scripts]
 cinepredict-prepare = "cinepredict.prepare:main"
+cinepredict-evaluate = "cinepredict.evaluate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

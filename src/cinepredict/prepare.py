@@ -2,15 +2,11 @@
 
 import argparse
 import csv
-import hashlib
-import os
 import platform
 import shutil
-from contextlib import contextmanager
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
-from time import perf_counter
 from zipfile import BadZipFile
 
 from .data.artifacts import (
@@ -26,39 +22,7 @@ from .data.profile import build_profile
 from .data.sources import RELEASES, acquire_archive
 from .data.split import SPLIT_RULE, load_split_config, split_events
 from .features.snapshot import fit_snapshot
-
-
-def _source_fingerprint() -> str:
-    package = Path(__file__).resolve().parent
-    digest = hashlib.sha256()
-    for path in sorted(package.rglob("*.py")):
-        digest.update(path.relative_to(package).as_posix().encode("utf-8") + b"\0")
-        digest.update(hashlib.sha256(path.read_bytes()).digest())
-    return digest.hexdigest()
-
-
-def _machine() -> dict:
-    memory = None
-    if hasattr(os, "sysconf"):
-        try:
-            memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
-        except (OSError, ValueError):
-            pass
-    return {
-        "os": platform.platform(),
-        "cpu_architecture": platform.machine(),
-        "logical_cpus": os.cpu_count(),
-        "ram_bytes": memory,
-    }
-
-
-@contextmanager
-def _timed(timings: dict[str, float], stage: str):
-    start = perf_counter()
-    try:
-        yield
-    finally:
-        timings[stage] = round(perf_counter() - start, 6)
+from .utils.provenance import machine, source_fingerprint, timed
 
 
 def prepare_dataset(
@@ -80,11 +44,11 @@ def prepare_dataset(
         "release": release_name,
         "status": "running",
         "started_utc": start.isoformat(),
-        "source_code_sha256": _source_fingerprint(),
+        "source_code_sha256": source_fingerprint(),
         "software": {"python": platform.python_version(), **{
             name: version(name) for name in ("numpy", "pandas", "scipy", "matplotlib")
         }},
-        "hardware": _machine(),
+        "hardware": machine(),
         "random_seeds": {},
         "timings_seconds": timings,
         "paths": {"processed": str(data_dir), "figures": str(figure_dir), "results": str(run_dir)},
@@ -94,17 +58,17 @@ def prepare_dataset(
         config_copy = run_dir / "data_config.toml"
         shutil.copyfile(config, config_copy)
         percentages = load_split_config(config_copy)
-        with _timed(timings, "acquire_and_hash_archive"):
+        with timed(timings, "acquire_and_hash_archive"):
             source = acquire_archive(release, raw_dir, archive)
             manifest["source"] = source_provenance(source, release)
-        with _timed(timings, "normalize"):
+        with timed(timings, "normalize"):
             data = load_movielens(source, release)
             manifest["data_quality"] = data.quality
-        with _timed(timings, "split"):
+        with timed(timings, "split"):
             partitions = split_events(data.events, percentages)
-        with _timed(timings, "fit_training_features"):
+        with timed(timings, "fit_training_features"):
             snapshot = fit_snapshot(partitions["train"], data.movies)
-        with _timed(timings, "write_processed_artifacts"):
+        with timed(timings, "write_processed_artifacts"):
             data_dir.mkdir(parents=True, exist_ok=False)
             events_hash, details = write_event_artifacts(data_dir, partitions)
             movies_hash = write_feature_artifacts(data_dir, data.movies, snapshot)
@@ -132,7 +96,7 @@ def prepare_dataset(
                 "matrix_cell_rating": "latest training rating for each user-movie pair",
                 "matrix_axis_order": "ascending canonical IDs from training",
             }
-        with _timed(timings, "summarize_and_plot"):
+        with timed(timings, "summarize_and_plot"):
             stats, daily, activity = build_profile(data.events, partitions, snapshot)
             write_json(run_dir / "dataset_statistics.json", {"release": release_name, **stats})
             daily.to_csv(run_dir / "daily_chronology.csv", index=False)

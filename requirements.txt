@@ -1,5 +1,4 @@
 # Install from the repository root with Python 3.12.
 -e .
-scikit-learn>=1.5,<2
 seaborn>=0.13,<0.14
 pytest>=8,<10

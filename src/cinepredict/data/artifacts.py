@@ -22,6 +22,13 @@ from .split import PARTITIONS
 EVENT_FINGERPRINT_FORMAT = "sha256 of concatenated little-endian int32 user_id, int32 movie_id, float32 rating, int64 timestamp"
 
 
+def pack_events(frame: pd.DataFrame) -> memoryview:
+    packed = np.empty(len(frame), dtype=EVENT_DTYPE)
+    for column in EVENT_COLUMNS:
+        packed[column] = frame[column].to_numpy()
+    return memoryview(packed).cast("B")
+
+
 def write_json(path: Path, data: dict | list) -> None:
     pending = path.with_suffix(path.suffix + ".tmp")
     pending.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -72,10 +79,7 @@ def write_event_artifacts(directory: Path, partitions: dict[str, pd.DataFrame]) 
             writer.writerow(["event_id", *EVENT_COLUMNS])
             for start in range(0, len(frame), 16_384):
                 batch = frame.iloc[start:start + 16_384]
-                packed = np.empty(len(batch), dtype=EVENT_DTYPE)
-                for column in EVENT_COLUMNS:
-                    packed[column] = batch[column].to_numpy()
-                canonical_bytes = memoryview(packed).cast("B")
+                canonical_bytes = pack_events(batch)
                 fingerprint.update(canonical_bytes)
                 all_events.update(canonical_bytes)
                 writer.writerows(

@@ -2,7 +2,7 @@
 
 CinePredict supports the undergraduate research paper *Predicting User Behaviour Using Machine Learning-Based Recommendation Systems: A Comparative Study Using the MovieLens Dataset*. It compares eight approaches to predicting future logged ratings and ranking unseen movies from a user's historical interactions.
 
-Phase 2 provides a reproducible data preparation pipeline for both MovieLens releases. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
+Phase 3 provides reproducible data preparation for both MovieLens releases and validation evaluation for the first four recommenders. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
 
 ## Set up the environment
 
@@ -48,3 +48,13 @@ python -m pytest
 The command reuses official ZIP files already in `data/raw/` or at the project root and downloads missing releases to `data/raw/`. Use `--archive /path/to/release.zip` to select a local copy explicitly. The default [split configuration](configs/data.toml) targets 70:10:20 by event count, with entire equal-timestamp groups kept together. Use `--config` to supply another TOML file.
 
 Each command prints its run manifest path. The manifest identifies the processed splits, training-only features, sparse matrices, statistics, and publication figures for that run. [Data and artifact guide](data/README.md)
+
+## Evaluate the baselines
+
+Pass the `paths.processed` directory from a completed MovieLens Latest Small preparation manifest. This command uses the Phase 2 train and validation files and checks their fingerprints against the split manifest.
+
+```sh
+cinepredict-evaluate "data/processed/ml-latest-small/your-phase-2-run-directory"
+```
+
+The default runs M0–M3 using [configs/baselines.toml](configs/baselines.toml). Use `--models M0` for a standalone baseline run or `--config` to provide settings explicitly. The command prints a manifest under `results/<run_id>/`. That directory includes `metrics.csv`, `metrics.json`, and the exact TOML input. The manifest records the resolved model parameters, split and evaluation fingerprints, fallback and eligibility counts, and fit and inference timings. [Baseline model formulas and timing details](docs/baseline_models.md)

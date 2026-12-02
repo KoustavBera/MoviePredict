@@ -1,7 +1,7 @@
 # Proposed experimental protocol
 
 **Status**  
-Phase 2 implemented the proposed normalization, chronological split, training snapshot, and label-free holdout diagnostics. The benchmark protocol remains a proposal. Freeze it and the configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory.
+Phases 2 and 3 implemented normalization, chronological splits, the frozen training snapshot, and validation evaluation for M0–M3. The Phase 3 command verified prepared training and validation inputs and measured the metrics on MovieLens Latest Small. Freeze the benchmark protocol and configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory. [Phase 3 model documentation](baseline_models.md)
 
 ## 1. Data preparation and chronology
 
