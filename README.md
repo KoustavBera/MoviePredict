@@ -2,7 +2,7 @@
 
 CinePredict supports the undergraduate research paper *Predicting User Behaviour Using Machine Learning-Based Recommendation Systems: A Comparative Study Using the MovieLens Dataset*. It compares eight approaches to predicting future logged ratings and ranking unseen movies from a user's historical interactions.
 
-Phase 1 provides the architecture, environment setup, and proposed evaluation protocol. Data preparation begins in Phase 2. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
+Phase 2 provides a reproducible data preparation pipeline for both MovieLens releases. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
 
 ## Set up the environment
 
@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-On Windows PowerShell, use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1`, then run the same `python -m pip` commands. The core requirements cover data preparation, classical models, plotting, and testing. The ranges describe compatible installations. Formal experiment runs will archive their exact resolved versions and hardware details.
+On Windows PowerShell, use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1`, then run the same `python -m pip` commands. The requirements install CinePredict in editable mode and include dependencies for data preparation, classical models, plotting, and testing. Formal experiment runs will archive their exact resolved versions and hardware details.
 
 Install each optional dependency when you reach its implementation phase.
 
@@ -35,6 +35,16 @@ Install each optional dependency when you reach its implementation phase.
 | `dashboard/`, `paper/` | Future Streamlit demonstration and paper notes. |
 | `docs/` | Evaluation protocol and, in later phases, mathematical and methodological notes. |
 
-## Proceed to Phase 2
+## Prepare MovieLens data
 
-Install the core environment, review the split and data-quality proposals in the [protocol](docs/experimental_protocol.md), and follow the [Phase 2 acceptance criteria](ROADMAP.md#phase-2--data-foundation). Build and debug the common adapter with **MovieLens Latest Small**, then validate it against **MovieLens 1M**, the formal benchmark. Phase 2 should reuse the root-level `ml-1m.zip` and `ml-1m/` already in this workspace as local inputs. Python package entry points, dataset automation, and tests begin in Phase 2.
+Run these commands from the project root in the activated environment.
+
+```sh
+cinepredict-prepare ml-latest-small
+cinepredict-prepare ml-1m
+python -m pytest
+```
+
+The command reuses official ZIP files already in `data/raw/` or at the project root and downloads missing releases to `data/raw/`. Use `--archive /path/to/release.zip` to select a local copy explicitly. The default [split configuration](configs/data.toml) targets 70:10:20 by event count, with entire equal-timestamp groups kept together. Use `--config` to supply another TOML file.
+
+Each command prints its run manifest path. The manifest identifies the processed splits, training-only features, sparse matrices, statistics, and publication figures for that run. [Data and artifact guide](data/README.md)

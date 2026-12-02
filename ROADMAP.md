@@ -9,9 +9,16 @@ Review each phase before starting the next. Use MovieLens Latest Small for devel
 
 ## Phase 2 — Data foundation
 
+- **Status** complete. The installed preparation command ran on both official archives. It saved source hashes, chronological partitions, training-only entity features and CSR matrices, data-quality details, and dataset profiles in PDF and PNG. The same inputs and configuration reproduced the event and partition fingerprints. [Reproduction instructions](README.md#prepare-movielens-data)
 - **Deliverables** include acquisition and reuse of official releases, data adapters and a common schema, source fingerprints, chronology and split manifests, and a data-quality report. Summarize interaction counts, rating and timestamp distributions, user and movie activity, and matrix density. Add an installable Python package with a reproducible command to prepare each release.
 - **Acceptance** requires processing Latest Small end to end first, then validating the same path against 1M. Local inputs keep their original hashes. A repeated preparation from the same archive and configuration gives identical normalized event and split fingerprints. Tests cover both formats, encoding and schema rules, duplicate policy, equal-timestamp groups, disjoint event membership, and cutoff ordering.
-- **Review** the timestamp windows, achieved proportions, metadata joins, cold-start cohort counts, and ranking eligibility before freezing the split and catalog rules. Use these structural checks to assess feasibility before model selection.
+
+| Release | Train events | Validation events | Test events | Test events from users unseen in training |
+| --- | ---: | ---: | ---: | ---: |
+| MovieLens Latest Small | 70,585 | 10,084 | 20,167 | 19,296 (95.7%) |
+| MovieLens 1M | 700,148 | 100,020 | 200,041 | 115,137 (57.6%) |
+
+The 1M validation window spans roughly ten days. Its test window runs from December 2000 to February 2003. Preserve separate warm-start and cold-start reporting for this split. In the two test windows, 5,147 Latest Small pairs and 137 1M pairs involve movies outside the training catalog. These structural counts include all ratings. Phase 3 will compute threshold-based ranking eligibility and review the catalog rule before the benchmark protocol is frozen.
 
 ## Phase 3 — Evaluation harness and baselines
 

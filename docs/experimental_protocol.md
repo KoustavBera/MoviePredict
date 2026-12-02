@@ -1,7 +1,7 @@
 # Proposed experimental protocol
 
 **Status**  
-Phase 1 proposal. Validate feasibility in Phase 2 and freeze the benchmark protocol and configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory.
+Phase 2 implemented the proposed normalization, chronological split, training snapshot, and label-free holdout diagnostics. The benchmark protocol remains a proposal. Freeze it and the configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory.
 
 ## 1. Data preparation and chronology
 

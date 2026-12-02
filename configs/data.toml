@@ -1,0 +1,4 @@
+[split]
+train = 70
+validation = 10
+test = 20
