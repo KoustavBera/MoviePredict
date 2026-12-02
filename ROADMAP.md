@@ -28,8 +28,10 @@ The 1M validation window spans roughly ten days. Its test window runs from Decem
 
 ## Phase 4 — Supervised, neural, and hybrid models
 
-- **Deliverables** include strict-past feature construction, shared features for M4 and M5, CPU implementations of M4 through M7, validation tuning, and mathematical notes and hybrid ablations.
-- **Acceptance** requires tests for leakage from the target, tied timestamps, or future interactions, plus CPU smoke runs for all variants. M7 weights and M4–M6 configurations must be selectable without opening the benchmark test scores. A 1M training/validation pilot establishes a feasible resource budget and freezes it before benchmark runs.
+- **Status** complete. M4–M7 ran on CPU with M0–M3 in the shared Latest Small evaluator. The run saved validation trials, task-specific selections, hybrid ablations, neural learning curves, and development holdout metrics measured after freezing the selections. [Reproduction instructions](README.md#tune-and-evaluate-all-eight-models) · [Model and feature notes](docs/phase4_models.md)
+- **Verification** covered target and tied-timestamp leakage, future interactions, cold-start fallbacks, independent tuning objectives, and holdout access after selection. All 35 tests passed. The four baseline variants reproduced their Phase 3 validation metrics and workload fingerprint.
+- **Development finding** The Latest Small test run scored 20,167 rating events and 116 ranking queries. Of those queries, 106 came from users unseen in training. The final results include cohort metrics because aggregate scores depend heavily on the shared cold-start fallbacks.
+- **Benchmark budget** The 1M training and validation pilot completed all eight models in 393 seconds and peaked at 636 MiB. Use the resource settings frozen in the [1M pilot notes](docs/phase4_models.md#movielens-1m-resource-pilot) for Phase 5. The 1M test partition stays sealed until benchmark execution.
 
 ## Phase 5 — Benchmark and robustness studies
 

@@ -127,7 +127,7 @@ def test_rating_fallback_clips_native_predictions_and_reports_cohorts():
     assert diagnostics["unknown_user_only"]["users"] == 1
 
 
-def _prepared(directory, train, validation, snapshot):
+def _prepared(directory, train, validation, snapshot, *, keep_test=False):
     directory.mkdir()
     partitions = {"train": train, "validation": validation, "test": _events([(40, 999, 5, 300)])}
     events, details = write_event_artifacts(directory, partitions)
@@ -138,7 +138,8 @@ def _prepared(directory, train, validation, snapshot):
         "event_fingerprint_format": EVENT_FINGERPRINT_FORMAT, "partitions": details,
     }
     (directory / "split_manifest.json").write_text(json.dumps(manifest))
-    (directory / "test.csv.gz").write_bytes(b"Test data is outside the validation workload")
+    if not keep_test:
+        (directory / "test.csv.gz").write_bytes(b"Test data is outside the validation workload")
     return directory
 
 
@@ -177,3 +178,71 @@ def test_prepared_loader_rejects_validation_file_modified_after_preparation(tmp_
         stream.write(content.replace(",5.0,200", ",4.0,200", 1))
     with pytest.raises(ValueError, match="validation partition fingerprint mismatch"):
         load_validation_data(prepared)
+
+
+def test_phase4_runner_saves_trials_selected_metrics_and_neural_curves(tmp_path, example):
+    pytest.importorskip("torch")
+    pytest.importorskip("xgboost")
+    prepared = _prepared(tmp_path / "prepared", *example)
+    config = Path(__file__).resolve().parents[1] / "configs" / "phase4.toml"
+    models = [f"M{index}" for index in range(8)]
+    path = run_validation(prepared, config, tmp_path / "runs", models)
+    manifest = json.loads(path.read_text())
+    assert manifest["status"] == "complete"
+    assert set(manifest["models"]) == set(models)
+    assert manifest["torch_threads"] == 1
+    assert len(manifest["tree_features"]["names"]) == 26
+    assert manifest["tree_features"]["training_rows"] == len(example[0])
+
+    trials = json.loads(path.with_name("tuning.json").read_text())
+    metrics = json.loads(path.with_name("metrics.json").read_text())
+    measured = json.loads(path.with_name("trial_metrics.json").read_text())
+    curves = json.loads(path.with_name("learning_curves.json").read_text())
+    assert [len(trials[name]) for name in ("M4", "M5", "M6", "M7")] == [2, 2, 2, 5]
+    assert [point["epoch"] for point in curves if point["trial"] == 1] == [1, 2, 3, 4]
+    assert [point["epoch"] for point in curves if point["trial"] == 2] == [1, 2, 3, 4, 5, 6]
+    assert path.with_name("learning_curves.png").read_bytes().startswith(b"\x89PNG")
+    for name in models:
+        results = manifest["models"][name]["selections"]
+        assert set(results) == ({"ranking"} if name == "M1" else {"rating", "ranking"})
+        for task, selected in results.items():
+            assert {row["variant"] for row in metrics if row["task"] == task and row["model"] == name} == {
+                selected["variant"],
+            }
+
+    def scores(variant, task):
+        return {(row["cohort"], row["metric"], row["k"]): row["value"] for row in measured
+                if row["variant"] == variant and row["task"] == task}
+
+    for endpoint in (trials["M7"][0], trials["M7"][-1]):
+        params = endpoint["parameters"]
+        for task in ("rating", "ranking"):
+            pure = params["components"][task][int(params["weight"])]
+            assert scores(endpoint["variant"], task) == scores(pure, task)
+
+
+def test_development_holdout_opens_after_selection_is_saved(tmp_path, example, monkeypatch):
+    from cinepredict.data.prepared import load_development_test
+
+    prepared = _prepared(tmp_path / "prepared", *example, keep_test=True)
+    config = Path(__file__).resolve().parents[1] / "configs" / "baselines.toml"
+    results = tmp_path / "runs"
+
+    def check_frozen(directory, data):
+        manifest_path = next(results.glob("*/manifest.json"))
+        manifest = json.loads(manifest_path.read_text())
+        assert manifest["development_test"]["validation_selection_frozen_utc"]
+        assert manifest["models"]["M0"]["selections"]["rating"]["metric"] == "rmse"
+        assert manifest_path.with_name("metrics.json").is_file()
+        return load_development_test(directory, data)
+
+    monkeypatch.setattr("cinepredict.evaluate.load_development_test", check_frozen)
+    path = run_validation(prepared, config, results, ["M0"], development_test=True)
+    manifest = json.loads(path.read_text())
+    test = manifest["development_test"]
+    metrics = json.loads(path.with_name("test_metrics.json").read_text())
+    assert manifest["status"] == test["status"] == "complete"
+    assert set(test["policy"]["partition_sha256"]) == {"train", "test"}
+    assert test["evaluation_sha256"] != manifest["evaluation_sha256"]
+    assert {row["split"] for row in metrics} == {"test"}
+    assert {row["variant"] for row in metrics} == {manifest["models"]["M0"]["variant"]}

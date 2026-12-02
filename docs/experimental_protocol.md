@@ -1,7 +1,7 @@
 # Proposed experimental protocol
 
 **Status**  
-Phases 2 and 3 implemented normalization, chronological splits, the frozen training snapshot, and validation evaluation for M0–M3. The Phase 3 command verified prepared training and validation inputs and measured the metrics on MovieLens Latest Small. Freeze the benchmark protocol and configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory. [Phase 3 model documentation](baseline_models.md)
+Phases 2–4 implemented normalization, chronological splits, the frozen training snapshot, and validation evaluation for M0–M7. Phase 4 tunes configurations on MovieLens Latest Small and scores its development holdout after freezing selections. A separate MovieLens 1M training and validation pilot measures resource use. Freeze the benchmark protocol and configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory. [Phase 4 model documentation](phase4_models.md)
 
 ## 1. Data preparation and chronology
 
@@ -9,7 +9,7 @@ Phases 2 and 3 implemented normalization, chronological splits, the frozen train
 2. Normalize ratings to `event_id, user_id, movie_id, rating, timestamp` and movies to `movie_id, title, genres`. Store IDs and UTC Unix seconds as integers, ratings as numeric values, and genres as a list. Write a manifest for source format and encoding, rating scale, validation counts, and the event and metadata fingerprints. Validate nulls, identifier ranges, rating increments, timestamps, duplicate records, and the movie join.
 3. Collapse exact duplicate events and count them. Preserve ratings of a pair recorded at different timestamps. Stop preparation on conflicting ratings for the same user, movie, and timestamp until a deterministic resolution is documented. Retain valid rating events with missing movie metadata using a missing-metadata indicator and record the count. Create stable event keys from normalized event fields.
 4. Sort events globally by time and group equal timestamps. Pick two distinct boundaries between groups. Select the pair that minimizes the sum of absolute differences from the target cumulative counts of 70% and 80% of events. Break ties by the earliest first boundary and then the earliest second boundary. Require all three partitions to be nonempty. Store the achieved rates, cutoff timestamps, and event fingerprints in the split manifest.
-5. Enforce `max(train.time) < min(validation.time)` and `max(validation.time) < min(test.time)`. Run disjointness and repeatability checks and reuse the same dataset-specific manifest for all comparable models. Inspect aggregate split structure, cohort sizes, and candidate eligibility in Phase 2. Keep test relevance labels and model outcomes outside the development workflow.
+5. Enforce `max(train.time) < min(validation.time)` and `max(validation.time) < min(test.time)`. Run disjointness and repeatability checks and reuse the same dataset-specific manifest for all comparable models. Inspect aggregate split structure, cohort sizes, and candidate eligibility in Phase 2. Keep benchmark test outcomes sealed through protocol and model selection. Phase 4's Latest Small holdout evaluation uses configurations already frozen on validation.
 
 ## 2. Information available to models
 

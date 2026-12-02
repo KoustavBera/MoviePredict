@@ -2,7 +2,7 @@
 
 CinePredict supports the undergraduate research paper *Predicting User Behaviour Using Machine Learning-Based Recommendation Systems: A Comparative Study Using the MovieLens Dataset*. It compares eight approaches to predicting future logged ratings and ranking unseen movies from a user's historical interactions.
 
-Phase 3 provides reproducible data preparation for both MovieLens releases and validation evaluation for the first four recommenders. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
+Phase 4 provides reproducible data preparation for both MovieLens releases, eight recommenders, and validation-based model selection. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
 
 ## Set up the environment
 
@@ -58,3 +58,14 @@ cinepredict-evaluate "data/processed/ml-latest-small/your-phase-2-run-directory"
 ```
 
 The default runs M0–M3 using [configs/baselines.toml](configs/baselines.toml). Use `--models M0` for a standalone baseline run or `--config` to provide settings explicitly. The command prints a manifest under `results/<run_id>/`. That directory includes `metrics.csv`, `metrics.json`, and the exact TOML input. The manifest records the resolved model parameters, split and evaluation fingerprints, fallback and eligibility counts, and fit and inference timings. [Baseline model formulas and timing details](docs/baseline_models.md)
+
+## Tune and evaluate all eight models
+
+Install XGBoost and CPU PyTorch as described in the setup section. Pass the completed MovieLens Latest Small preparation directory to the same evaluation command.
+
+```sh
+cinepredict-evaluate "data/processed/ml-latest-small/your-phase-2-run-directory" \
+  --config configs/phase4.toml --models M0 M1 M2 M3 M4 M5 M6 M7 --development-test
+```
+
+`metrics.csv` and `metrics.json` contain the selected validation variant for each task. `trial_metrics.json` and `tuning.json` keep all trials and hybrid ablations. The M6 run saves `learning_curves.csv`, `learning_curves.json`, and `learning_curves.png`. With `--development-test`, the command saves the selections before loading the Latest Small test file and writes `test_metrics.csv` and `test_metrics.json` separately. Selecting M7 also fits and evaluates the M1, M3, and M5 components it needs. [Phase 4 feature engineering, models, and tuning](docs/phase4_models.md)

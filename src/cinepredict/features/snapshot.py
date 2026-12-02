@@ -1,6 +1,7 @@
 """Fit reusable features against one frozen training partition."""
 
 from dataclasses import dataclass
+from functools import cached_property
 
 import numpy as np
 import pandas as pd
@@ -17,6 +18,15 @@ class TrainingSnapshot:
     observed: csr_matrix
     genres: csr_matrix
     genre_columns: list[str]
+    events: pd.DataFrame | None = None
+
+    @cached_property
+    def historical(self):
+        from .historical import HistoricalFeatures
+
+        if self.events is None:
+            raise ValueError("Historical features require verified training events")
+        return HistoricalFeatures.build(self)
 
 
 def _entity_features(events: pd.DataFrame, entity: str, counterpart: str, unique_name: str) -> pd.DataFrame:
@@ -64,4 +74,4 @@ def fit_snapshot(train: pd.DataFrame, movie_metadata: pd.DataFrame) -> TrainingS
         (np.ones(len(genre_rows), dtype=bool), (genre_rows, genre_cols)),
         shape=(len(movies), len(genre_columns)),
     )
-    return TrainingSnapshot(users, movies, ratings, observed, genre_matrix, genre_columns)
+    return TrainingSnapshot(users, movies, ratings, observed, genre_matrix, genre_columns, train)

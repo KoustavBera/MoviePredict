@@ -27,7 +27,7 @@ Treat improvements as empirical questions. Compare predictive errors and ranking
 
 ## Models and capabilities
 
-M0–M3 are implemented for validation. M4–M7 are planned. The experimental runner compares the tasks each variant is designed to support. [Phase 3 model documentation](docs/baseline_models.md)
+M0–M7 are implemented for validation. The experimental runner compares the tasks each variant supports. [Baseline models](docs/baseline_models.md) · [Supervised, neural, and hybrid models](docs/phase4_models.md)
 
 | ID | Model | Planned comparative role |
 | --- | --- | --- |

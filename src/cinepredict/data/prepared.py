@@ -1,4 +1,4 @@
-"""Verify Phase 2 inputs and expose only training and validation for Phase 3."""
+"""Verify prepared inputs and keep test loading separate from validation."""
 
 import gzip
 import hashlib
@@ -80,3 +80,13 @@ def load_validation_data(directory: Path) -> ValidationData:
         directory, set(train["movie_id"]), manifest["normalized_movies_jsonl_sha256"],
     )
     return ValidationData(release, manifest, train, validation, metadata)
+
+
+def load_development_test(directory: Path, data: ValidationData) -> pd.DataFrame:
+    """Load the Latest Small holdout for evaluation after model selection."""
+    if data.release.name != "ml-latest-small":
+        raise ValueError("Development holdout evaluation requires MovieLens Latest Small")
+    test = _read_partition(directory, "test", data.manifest["partitions"]["test"], data.release)
+    if data.validation["timestamp"].iloc[-1] >= test["timestamp"].iloc[0]:
+        raise ValueError("Validation events must strictly precede development test events")
+    return test
