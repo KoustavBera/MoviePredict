@@ -451,6 +451,14 @@
       "path": "results/phase4-validation-20261202T151321480330Z/manifest.json",
       "sha256": "ac1e67966cfda195bbed4f9c9b751aa09df9b23a78df47c3352f02e8ec56f38f"
     },
+    "builder_code": {
+      "path": "paper/build_artifacts.py",
+      "sha256": "fb368f7dffdcfa8374f8c6675d6be1dd381cc5e4087ac1b6d47118068fc9c3e7"
+    },
+    "plot_code": {
+      "path": "paper/publication_plots.py",
+      "sha256": "a69427ccb22bf32ac8aa0559ee459fe4e4bcdb7b3936e09f740c42e2f3895994"
+    },
     "eda_1m_stats": {
       "path": "results/phase2-ml-1m-20261202T112750745224Z/dataset_statistics.json",
       "sha256": "f6f80f15ed3fa7f9deed27959c9c992be51b8207417d8c5e3c71b9a2e92c50d4"
@@ -557,8 +565,8 @@
     "figures/F01_chronology.pdf": "c133b3a882a8936adb6d7b2e8e7a7384e159e241d6bf7b9beb701fdff55fb37d",
     "figures/F01_chronology.png": "d269041cba57e1c24c90decccd28593817c85fb3b9a1025f6969c926da5ce351",
     "figure_data/F02_rating_distribution.json": "1f69318124aaa7e850fa00e8d12bfe1494a11839075b6467c861b2b5b56ec2c8",
-    "figures/F02_rating_distribution.pdf": "c6a1a288dba7915692bb0dd0f9a2e99b3aea097594b32650969be94e2cacc335",
-    "figures/F02_rating_distribution.png": "1a1db72de82cf90cb6879133ac61e5e30602029226bad62cbe3a964c4ce19edd",
+    "figures/F02_rating_distribution.pdf": "ac9d73832e5a32d92beaa05c0cef9b9941c9268c311939446cf4a9eb2aac995d",
+    "figures/F02_rating_distribution.png": "d1e3f2365ac87d1b44bb10f020c3e2983335a8d24ab3fe0719fd276bd213a6d3",
     "figure_data/F03_activity.json": "8a07871e6fc8efafd28b50307d35215694592b90993cbfeb6b1f300ab09a5ed8",
     "figures/F03_activity.pdf": "0f7c225d01a22acc5e6436003269f643ec7a62e7dd66302de1bc919d3e51c0d3",
     "figures/F03_activity.png": "62154d9023477467532ead2a0a67a77b1242f9190b3fe2d3293648a4adae7dc8",
@@ -566,11 +574,11 @@
     "figures/F04_holdout_composition.pdf": "ebaba7b4fbd268eeeeac26ab84974cbcba67d66aeaf32c7592a01f0489af6e39",
     "figures/F04_holdout_composition.png": "4a214f413702c83a2e7dcbc039961aa547634571118b99e0e27a32ae6b228df3",
     "figure_data/F05_rating_errors.json": "5887c220010cd264b27967aa0aa0352b109a3a27fc19af52062b5306ac679c4a",
-    "figures/F05_rating_errors.pdf": "717fc1f480ac1418447ab450e2944ad4bdc9f723e39059fc784eee627e159513",
-    "figures/F05_rating_errors.png": "eb652b1f0f5b87814c24b2505a246df8b3558ff1df9aa5bda79f02949acf1e5a",
+    "figures/F05_rating_errors.pdf": "85065192d3cf78d5680ec40dc5986ae4fbc2719f1a383f9816c77701d334b5aa",
+    "figures/F05_rating_errors.png": "c11adc004186b15af6ebde856a431daae0d59eb006524e6545bd2b6afcb3cfdf",
     "figure_data/F06_ranking_cutoffs.json": "6ba4dcbd3ec3d59a96ecca1757bc84039089d10b461afe02e67236d58bf5e6c3",
-    "figures/F06_ranking_cutoffs.pdf": "10428c6b7df44be19a4e63b75bfcf9b57bdcf151eac2a1a2af25ab370506592d",
-    "figures/F06_ranking_cutoffs.png": "ac5080502b560f7f64129f8570db570561f43207dc6ce33c90977a0cee882a29",
+    "figures/F06_ranking_cutoffs.pdf": "2aacbd3523caab0fdb6a67f28ab9d07b8b4a540d616b6d3135c0116717c99411",
+    "figures/F06_ranking_cutoffs.png": "7c1d5e0cf68b9c9c6c4f663e9e28014d492309d656a999ec2a545b26af5007a0",
     "figure_data/F07_coverage_quality.json": "f2c957b1237a65c46c5fea99771eca4f7643c0d9a48715bad66bc958b598e462",
     "figures/F07_coverage_quality.pdf": "c438ba7bf4617de39c68ce1f6d3dc56a93e7b0f880d6db23270c80017b9a0650",
     "figures/F07_coverage_quality.png": "cfbcbcd9772eff68834ec2f0838fa811b81166ac2c7d10a2b7abcab752b3fcba",
@@ -604,9 +612,9 @@
     "figure_data/F17_neural_learning.json": "c49b3a8c534400b2f774b63fd6ee096439a40110b3aceb85701d7c784b77c1c2",
     "figures/F17_neural_learning.pdf": "854c140dff3725f4bc2f52537233cdc5cff3e098d57608219784abe119cab215",
     "figures/F17_neural_learning.png": "8ca40a2e5e8b2e5e5b3ba15e7bedb3953d92699488d111a4eec00897c987df5b",
-    "figure_data/D01_architecture.json": "d85bb2e63c6e634856ac4563100152538141b3bbf7a5ba15f76ec10e9c8f877c",
-    "figures/D01_architecture.pdf": "692cbde9f1ae4963ed2483bf98dd586e323fb121ab7181030fbeb46c390f75a7",
-    "figures/D01_architecture.png": "c88713ae54cfffe63c2dc246ffa2b83fc06ac590fa0ffa15d9d07b0d609c2acd",
+    "figure_data/D01_architecture.json": "228e5032626893665e908fab61aedd1c7d5fc2fcada7d6f420dbc5143548b665",
+    "figures/D01_architecture.pdf": "9919ac3be18f50d4974e4d31c1bb5aefbb1fa68be3ba5e602393684a8c08e4e9",
+    "figures/D01_architecture.png": "a5579f0615ec40168102c5bba779a5aced68d45be4ae66e563af68e72035d5e4",
     "figure_data/D02_methodology.json": "579cfc4882e5f0cfc631b4d6392e2bb0772195e0ebca1e49e740be21cb915476",
     "figures/D02_methodology.pdf": "6b42977e3cf50dfe45dc53251eeaa1b7be6257c371dfef39e6189bb0130e2e5e",
     "figures/D02_methodology.png": "0b5fe4054b029c058c94969c1de9a8ca9d56d34bd3b505f2f04460a8642b0c3c",

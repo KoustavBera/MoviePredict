@@ -73,3 +73,7 @@ cinepredict-evaluate "data/processed/ml-latest-small/your-phase-2-run-directory"
 ## Run the formal benchmark
 
 The Phase 5 runbook gives the commands for the 1M validation search, frozen test scoring, matched sparsity analysis, repeated seeds, and the Latest Small comparison. It also describes how to regenerate the CSV and JSON tables and the publication figure from finished runs. [Benchmark protocol and reproduction commands](docs/benchmark.md)
+
+## Prepare the paper
+
+The handoff connects the study objectives and methods to measured results, limitations, and reproducibility commands. The publication inventory lists the vector figures, high-resolution PNGs, and LaTeX table fragments. [Paper handoff](PAPER_HANDOFF.md) · [Publication inventory](paper/publication/INDEX.md)

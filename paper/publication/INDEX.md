@@ -170,6 +170,8 @@ Differences are M7 minus comparator. Rating uses RMSE and ranking uses NDCG@10. 
 - frozen_sparsity · [file](../../results/phase5-sparsity-20261202T153104608979Z/frozen.json) · <code>68ba890a9ddd</code>
 - frozen_repeats · [file](../../results/phase5-repeats-20261202T153530856512Z/frozen.json) · <code>dcb9ab61a4be</code>
 - validation_manifest · [file](../../results/phase4-validation-20261202T151321480330Z/manifest.json) · <code>ac1e67966cfd</code>
+- builder_code · [file](../build_artifacts.py) · <code>fb368f7dffdc</code>
+- plot_code · [file](../publication_plots.py) · <code>a69427ccb22b</code>
 - eda_1m_stats · [file](../../results/phase2-ml-1m-20261202T112750745224Z/dataset_statistics.json) · <code>f6f80f15ed3f</code>
 - eda_1m_daily_chronology · [file](../../results/phase2-ml-1m-20261202T112750745224Z/daily_chronology.csv) · <code>5ad3bd0daae5</code>
 - eda_1m_training_activity · [file](../../results/phase2-ml-1m-20261202T112750745224Z/training_activity.csv) · <code>7c75bc228ee9</code>

@@ -394,6 +394,7 @@ def diagrams(package):
         ],
         "arrows": [
             [[.307, .713], [.36, .713]], [[.625, .713], [.678, .713]], [[.81, .63], [.81, .525]],
+            [[.678, .66], [.585, .525]],
             [[.678, .443], [.626, .443]], [[.36, .443], [.308, .443]], [[.175, .36], [.175, .264]],
             [[.494, .265], [.494, .361]],
         ],
@@ -432,6 +433,8 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "paper/publication")
     args = parser.parse_args()
     source = Sources(args.report)
+    source.file("builder_code", Path(__file__).resolve())
+    source.file("plot_code", Path(plots.__file__).resolve())
     package = Package(args.output.resolve(), source)
     datasets, daily, activity, result = load_data(source)
     measured(package, datasets, daily, activity, result)

@@ -42,7 +42,7 @@ def _figure(title, subtitle, *, nrows=1, ncols=1, height=4.35, legend=False, lef
     fig = Figure(figsize=(9.1, height), facecolor="white")
     FigureCanvasAgg(fig)
     axes = fig.subplots(nrows, ncols, squeeze=False).ravel()
-    fig.subplots_adjust(left=left, right=.96, top=.76 if nrows == 1 else .81,
+    fig.subplots_adjust(left=left, right=.96, top=.76 if nrows == 1 else .77,
                         bottom=.25 if legend else .18, wspace=wspace, hspace=.60)
     fig.text(.05, .94, title, fontsize=17, weight="bold", va="top")
     fig.text(.05, .865, subtitle, fontsize=9, color=SUBTLE, va="top")
@@ -91,7 +91,7 @@ def chronology(data):
         locator = mdates.AutoDateLocator(minticks=3, maxticks=5)
         ax.xaxis.set_major_locator(locator)
         ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
-        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         ax.set(xlabel="Rating date (UTC)", ylabel="Cumulative share", ylim=(0, 1.05))
         _style(ax)
     _legend(fig, axes[0], cols=3)
@@ -107,7 +107,7 @@ def distribution(data):
         ratings = [row["rating"] for row in subset]
         ax.bar(ratings, [row["fraction"] for row in subset], width=.33, color=DATA_COLORS[i])
         ax.set_xticks(ratings, [f"{rating:g}" for rating in ratings])
-        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         ax.set(xlim=(.17, 5.33), ylim=(0, .40), xlabel="Rating (stars)", ylabel="Share of training ratings")
         _panel(ax, "AB"[i], DATASETS[release])
         _style(ax)
@@ -163,7 +163,7 @@ def rating_errors(data):
         rows = sorted((r for r in data if r["metric"] == metric), key=lambda r: r["value"])
         for j, row in enumerate(rows):
             ax.scatter(row["value"], j, c=COLORS[row["model"]], s=32, zorder=3)
-            ax.annotate(f'{row["value"]:.5f}', (row["value"], j), xytext=(6, 0),
+            ax.annotate(f'{row["value"]:.6f}', (row["value"], j), xytext=(6, 0),
                         textcoords="offset points", va="center", fontsize=8)
         spread = rows[-1]["value"] - rows[0]["value"]
         ax.set(xlim=(rows[0]["value"] - .18 * spread, rows[-1]["value"] + .62 * spread),

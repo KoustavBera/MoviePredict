@@ -42,5 +42,6 @@ The 1M validation window spans roughly ten days. Its test window runs from Decem
 
 ## Phase 6 — Demonstration and research handoff
 
-- **Deliverables** include a Streamlit demonstration using the trained package, an experiment reproduction guide, and a paper handoff that links research questions to available results, figures, code, and methodology.
-- **Acceptance** requires a local CPU demo with documented unknown-user behavior, a traceable paper handoff, and a review that the shared artifacts respect the release terms.
+- **Research handoff** complete. The publication package includes 17 measured figures, two conceptual diagrams, nine comparative tables, editable captions and LaTeX labels, and a verified bibliography. The package records source and output checksums and can be regenerated from the saved aggregate results. [Paper handoff](PAPER_HANDOFF.md) · [Artifact inventory](paper/publication/INDEX.md)
+- **Verification** covered vector PDF rendering, 320 dpi PNG export, LaTeX table compilation, and source traceability. The package contains aggregate exports and retains the official release terms in the handoff.
+- **Streamlit demonstration** pending. Acceptance requires a local CPU demo with documented unknown-user behavior.
