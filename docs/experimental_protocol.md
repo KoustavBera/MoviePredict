@@ -1,7 +1,7 @@
 # Proposed experimental protocol
 
 **Status**  
-Phases 2–4 implemented normalization, chronological splits, the frozen training snapshot, and validation evaluation for M0–M7. Phase 4 tunes configurations on MovieLens Latest Small and scores its development holdout after freezing selections. A separate MovieLens 1M training and validation pilot measures resource use. Freeze the benchmark protocol and configurations before inspecting benchmark test outcomes. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory. [Phase 4 model documentation](phase4_models.md)
+Phases 2–4 implemented normalization, chronological splits, the training snapshot, and validation evaluation for M0–M7. Phase 5 uses MovieLens 1M as the primary benchmark and freezes the protocol and task-specific selections before test scoring. The fixed resource settings, nested reductions, seed schedule, and Latest Small comparison are specified in the benchmark runbook. Record protocol changes with their rationale and date. If a change follows test inspection, label subsequent findings exploratory. [Phase 5 protocol and reproduction](benchmark.md)
 
 ## 1. Data preparation and chronology
 

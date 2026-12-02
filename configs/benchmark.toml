@@ -1,0 +1,47 @@
+# Ordered hyperparameter search shared with Phase 4, with the frozen 1M timing settings.
+seed = 42
+threads = 1
+rating_batch_size = 4096
+candidate_batch_size = 512
+warmup_passes = 0
+timed_passes = 1
+rating_shrinkage = 10.0
+relevance_threshold = 4.0
+cutoffs = [5, 10, 20]
+trial_seconds = 1200
+peak_rss_mib = 2048
+
+[models.M7]
+weights = [0.0, 0.25, 0.5, 0.75, 1.0]
+
+[[trials.M4]]
+n_estimators = 20
+max_depth = 7
+min_samples_leaf = 16
+
+[[trials.M4]]
+n_estimators = 28
+max_depth = 10
+min_samples_leaf = 12
+
+[[trials.M5]]
+n_estimators = 60
+max_depth = 3
+learning_rate = 0.08
+
+[[trials.M5]]
+n_estimators = 100
+max_depth = 5
+learning_rate = 0.06
+
+[[trials.M6]]
+factors = 8
+hidden = 24
+epochs = 4
+learning_rate = 0.003
+
+[[trials.M6]]
+factors = 16
+hidden = 32
+epochs = 6
+learning_rate = 0.002

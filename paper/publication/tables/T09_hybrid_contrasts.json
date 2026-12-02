@@ -1,0 +1,62 @@
+[
+  {
+    "task": "Rating",
+    "comparison": "Validation choice",
+    "comparator": "M2",
+    "hybrid_value": 0.9514807685321491,
+    "comparator_value": 0.948745030551449,
+    "hybrid_minus_comparator": 0.002735737980700148,
+    "bootstrap_low": -0.0014641910723779488,
+    "bootstrap_high": 0.007934775279442705
+  },
+  {
+    "task": "Rating",
+    "comparison": "Pure SVD",
+    "comparator": "M3",
+    "hybrid_value": 0.9514807685321491,
+    "comparator_value": 0.9514807685321491,
+    "hybrid_minus_comparator": 0.0,
+    "bootstrap_low": 0.0,
+    "bootstrap_high": 0.0
+  },
+  {
+    "task": "Rating",
+    "comparison": "Other component",
+    "comparator": "M5",
+    "hybrid_value": 0.9514807685321491,
+    "comparator_value": 0.959437047935891,
+    "hybrid_minus_comparator": -0.007956279403741884,
+    "bootstrap_low": -0.011165885481262188,
+    "bootstrap_high": -0.004851243862266889
+  },
+  {
+    "task": "Ranking",
+    "comparison": "Validation choice",
+    "comparator": "M0",
+    "hybrid_value": 0.22351200314097497,
+    "comparator_value": 0.261855320868421,
+    "hybrid_minus_comparator": -0.038343317727446036,
+    "bootstrap_low": -0.04584197907894388,
+    "bootstrap_high": -0.031368592921763826
+  },
+  {
+    "task": "Ranking",
+    "comparison": "Pure SVD",
+    "comparator": "M3",
+    "hybrid_value": 0.22351200314097497,
+    "comparator_value": 0.22351200314097497,
+    "hybrid_minus_comparator": 0.0,
+    "bootstrap_low": 0.0,
+    "bootstrap_high": 0.0
+  },
+  {
+    "task": "Ranking",
+    "comparison": "Other component",
+    "comparator": "M1",
+    "hybrid_value": 0.22351200314097497,
+    "comparator_value": 0.1725608316696573,
+    "hybrid_minus_comparator": 0.05095117147131767,
+    "bootstrap_low": 0.043990109026306456,
+    "bootstrap_high": 0.0575480307319155
+  }
+]

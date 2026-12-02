@@ -86,7 +86,12 @@ def load_development_test(directory: Path, data: ValidationData) -> pd.DataFrame
     """Load the Latest Small holdout for evaluation after model selection."""
     if data.release.name != "ml-latest-small":
         raise ValueError("Development holdout evaluation requires MovieLens Latest Small")
+    return load_frozen_test(directory, data)
+
+
+def load_frozen_test(directory: Path, data: ValidationData) -> pd.DataFrame:
+    """Read and verify a held-out partition after the run has saved its selections."""
     test = _read_partition(directory, "test", data.manifest["partitions"]["test"], data.release)
     if data.validation["timestamp"].iloc[-1] >= test["timestamp"].iloc[0]:
-        raise ValueError("Validation events must strictly precede development test events")
+        raise ValueError("Validation events must strictly precede test events")
     return test

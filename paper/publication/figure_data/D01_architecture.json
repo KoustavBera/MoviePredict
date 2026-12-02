@@ -1,0 +1,174 @@
+{
+  "title": "CinePredict research architecture",
+  "subtitle": "Conceptual diagram of the implemented data, model, evaluation and reporting modules.",
+  "boxes": [
+    [
+      0.05,
+      0.64,
+      0.25,
+      0.146,
+      "MovieLens archives",
+      [
+        "Ratings and movie metadata",
+        "Record source fingerprints"
+      ],
+      "#2368a5"
+    ],
+    [
+      0.368,
+      0.64,
+      0.25,
+      0.146,
+      "Data preparation",
+      [
+        "Normalize identifiers and UTC time",
+        "Write chronological split files"
+      ],
+      "#2368a5"
+    ],
+    [
+      0.686,
+      0.64,
+      0.25,
+      0.146,
+      "Training snapshot",
+      [
+        "Sparse ratings and seen-item mask",
+        "Train catalog and strict-past features"
+      ],
+      "#00796a"
+    ],
+    [
+      0.686,
+      0.37,
+      0.25,
+      0.146,
+      "CPU recommenders",
+      [
+        "Fit M0–M7 from the snapshot",
+        "Score ratings or candidate blocks"
+      ],
+      "#00796a"
+    ],
+    [
+      0.368,
+      0.37,
+      0.25,
+      0.146,
+      "Shared evaluation",
+      [
+        "Candidate mask and fallbacks",
+        "Metrics, timings and cohorts"
+      ],
+      "#a94816"
+    ],
+    [
+      0.05,
+      0.37,
+      0.25,
+      0.146,
+      "Experiment records",
+      [
+        "Frozen settings and split hashes",
+        "Metrics, hardware and seeds"
+      ],
+      "#a94816"
+    ],
+    [
+      0.05,
+      0.11,
+      0.25,
+      0.146,
+      "Paper artifact builder",
+      [
+        "Extract aggregate figure data",
+        "Export PNG, PDF and LaTeX tables"
+      ],
+      "#2368a5"
+    ],
+    [
+      0.368,
+      0.11,
+      0.25,
+      0.146,
+      "Holdout workloads",
+      [
+        "Validation for selection",
+        "Test after the selections freeze"
+      ],
+      "#a94816"
+    ]
+  ],
+  "arrows": [
+    [
+      [
+        0.307,
+        0.713
+      ],
+      [
+        0.36,
+        0.713
+      ]
+    ],
+    [
+      [
+        0.625,
+        0.713
+      ],
+      [
+        0.678,
+        0.713
+      ]
+    ],
+    [
+      [
+        0.81,
+        0.63
+      ],
+      [
+        0.81,
+        0.525
+      ]
+    ],
+    [
+      [
+        0.678,
+        0.443
+      ],
+      [
+        0.626,
+        0.443
+      ]
+    ],
+    [
+      [
+        0.36,
+        0.443
+      ],
+      [
+        0.308,
+        0.443
+      ]
+    ],
+    [
+      [
+        0.175,
+        0.36
+      ],
+      [
+        0.175,
+        0.264
+      ]
+    ],
+    [
+      [
+        0.494,
+        0.265
+      ],
+      [
+        0.494,
+        0.361
+      ]
+    ]
+  ]
+}

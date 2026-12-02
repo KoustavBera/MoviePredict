@@ -20,6 +20,7 @@ from threadpoolctl import threadpool_info, threadpool_limits
 from .data.artifacts import write_json
 from .data.prepared import load_development_test, load_validation_data
 from .evaluation.learning_curves import evaluate_epochs, save_curves
+from .evaluation.resources import trial_limits
 from .evaluation.scoring import (
     infer_ranking, infer_ratings, summarize_ranking, summarize_ratings, time_inference,
 )
@@ -58,8 +59,14 @@ class Settings:
     rating_shrinkage: float
     relevance_threshold: float
     cutoffs: list[int]
+    trial_seconds: int | None = None
+    peak_rss_mib: int | None = None
 
     def __post_init__(self):
+        for key in ("trial_seconds", "peak_rss_mib"):
+            value = getattr(self, key)
+            if value is not None and (type(value) is not int or value < 1):
+                raise ValueError(f"{key} must be a positive integer when specified")
         for key in ("threads", "rating_batch_size", "candidate_batch_size", "timed_passes"):
             value = getattr(self, key)
             if type(value) is not int or value < 1:
@@ -86,7 +93,7 @@ def _run_model(model, snapshot, prior, cases, bounds, settings, record):
     return _measure_fitted(model, tasks, prior, cases, bounds, settings, record)
 
 
-def _measure_fitted(model, tasks, prior, cases, bounds, settings, record):
+def _measure_fitted(model, tasks, prior, cases, bounds, settings, record, endpoints=None):
     timings = record["timings_seconds"]
     metrics = []
     if "rating" in tasks:
@@ -97,6 +104,9 @@ def _measure_fitted(model, tasks, prior, cases, bounds, settings, record):
         timings["rating_inference"]["events"] = len(cases.ratings.ratings)
         records, record["rating_diagnostics"] = summarize_ratings(cases.ratings, ratings, fallback)
         metrics.extend(records)
+        if endpoints is not None:
+            from .evaluation.variability import rating_contributions
+            endpoints["rating"] = rating_contributions(cases.ratings, ratings)
     if "ranking" in tasks:
         predictions, timings["ranking_inference"] = time_inference(
             lambda: infer_ranking(model, cases, prior, max(settings.cutoffs), settings.candidate_batch_size),
@@ -107,6 +117,9 @@ def _measure_fitted(model, tasks, prior, cases, bounds, settings, record):
         )
         records, record["ranking_diagnostics"] = summarize_ranking(cases, predictions, settings.cutoffs)
         metrics.extend(records)
+        if endpoints is not None:
+            from .evaluation.variability import ranking_contributions
+            endpoints["ranking"] = ranking_contributions(cases, predictions)
     return metrics
 
 
@@ -173,7 +186,8 @@ def _run_trials(name, plans, snapshot, prior, cases, bounds, settings, component
                   "rating_applicable": model.supports_ratings, "timings_seconds": {}}
         diagnostics.append(record)
         try:
-            metrics = _run_model(model, snapshot, prior, cases, bounds, settings, record)
+            with trial_limits(settings.trial_seconds, settings.peak_rss_mib, record):
+                metrics = _run_model(model, snapshot, prior, cases, bounds, settings, record)
             if isinstance(model, NeuralCF):
                 with timed(record["timings_seconds"], "validation_learning_curve"):
                     curves.extend(evaluate_epochs(model, cases.ratings, prior, bounds,

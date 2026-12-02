@@ -1,0 +1,92 @@
+[
+  {
+    "dataset": "ml-1m",
+    "rating": 1.0,
+    "events": 38699,
+    "fraction": 0.055272599507532695
+  },
+  {
+    "dataset": "ml-1m",
+    "rating": 2.0,
+    "events": 73008,
+    "fraction": 0.10427509612253409
+  },
+  {
+    "dataset": "ml-1m",
+    "rating": 3.0,
+    "events": 180562,
+    "fraction": 0.2578911887200992
+  },
+  {
+    "dataset": "ml-1m",
+    "rating": 4.0,
+    "events": 243946,
+    "fraction": 0.34842061964041887
+  },
+  {
+    "dataset": "ml-1m",
+    "rating": 5.0,
+    "events": 163933,
+    "fraction": 0.23414049600941514
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 0.5,
+    "events": 727,
+    "fraction": 0.01029963873344195
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 1.0,
+    "events": 2191,
+    "fraction": 0.031040589360345684
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 1.5,
+    "events": 948,
+    "fraction": 0.013430615569880287
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 2.0,
+    "events": 5704,
+    "fraction": 0.08081037047531345
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 2.5,
+    "events": 3088,
+    "fraction": 0.04374867181412481
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 3.0,
+    "events": 15296,
+    "fraction": 0.21670326556633845
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 3.5,
+    "events": 8269,
+    "fraction": 0.11714953602040093
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 4.0,
+    "events": 19725,
+    "fraction": 0.279450308139123
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 4.5,
+    "events": 5159,
+    "fraction": 0.07308918325423248
+  },
+  {
+    "dataset": "ml-latest-small",
+    "rating": 5.0,
+    "events": 9478,
+    "fraction": 0.1342778210667989
+  }
+]

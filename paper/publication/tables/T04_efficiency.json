@@ -1,0 +1,107 @@
+[
+  {
+    "model": "M0",
+    "task": "Rating",
+    "fit_seconds": 4.597997758537531e-06,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.003154834997985745
+  },
+  {
+    "model": "M0",
+    "task": "Ranking",
+    "fit_seconds": 4.597997758537531e-06,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.7488300619988877
+  },
+  {
+    "model": "M1",
+    "task": "Ranking",
+    "fit_seconds": 0.10987358700003824,
+    "component_fit_seconds": null,
+    "inference_seconds": 3.02389130499796
+  },
+  {
+    "model": "M2",
+    "task": "Rating",
+    "fit_seconds": 12.370562175998202,
+    "component_fit_seconds": null,
+    "inference_seconds": 7.116250056998979
+  },
+  {
+    "model": "M2",
+    "task": "Ranking",
+    "fit_seconds": 12.370562175998202,
+    "component_fit_seconds": null,
+    "inference_seconds": 174.38507929499974
+  },
+  {
+    "model": "M3",
+    "task": "Rating",
+    "fit_seconds": 0.3932558060005249,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.0178732160020445
+  },
+  {
+    "model": "M3",
+    "task": "Ranking",
+    "fit_seconds": 0.3932558060005249,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.9959495800030709
+  },
+  {
+    "model": "M4",
+    "task": "Rating",
+    "fit_seconds": 91.67383376699945,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.46727116200054297
+  },
+  {
+    "model": "M4",
+    "task": "Ranking",
+    "fit_seconds": 49.8606927159999,
+    "component_fit_seconds": null,
+    "inference_seconds": 18.474200053002278
+  },
+  {
+    "model": "M5",
+    "task": "Rating",
+    "fit_seconds": 9.601641694000136,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.14402364700072212
+  },
+  {
+    "model": "M5",
+    "task": "Ranking",
+    "fit_seconds": 9.601641694000136,
+    "component_fit_seconds": null,
+    "inference_seconds": 7.32597941000131
+  },
+  {
+    "model": "M6",
+    "task": "Rating",
+    "fit_seconds": 9.822064149000653,
+    "component_fit_seconds": null,
+    "inference_seconds": 0.19092127099793288
+  },
+  {
+    "model": "M6",
+    "task": "Ranking",
+    "fit_seconds": 9.822064149000653,
+    "component_fit_seconds": null,
+    "inference_seconds": 8.407305883996742
+  },
+  {
+    "model": "M7",
+    "task": "Rating",
+    "fit_seconds": 3.2610005291644484e-06,
+    "component_fit_seconds": 9.994897500000661,
+    "inference_seconds": 0.018094438000844093
+  },
+  {
+    "model": "M7",
+    "task": "Ranking",
+    "fit_seconds": 3.2610005291644484e-06,
+    "component_fit_seconds": 0.5031293930005631,
+    "inference_seconds": 0.9994212950005021
+  }
+]

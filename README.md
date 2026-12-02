@@ -2,7 +2,7 @@
 
 CinePredict supports the undergraduate research paper *Predicting User Behaviour Using Machine Learning-Based Recommendation Systems: A Comparative Study Using the MovieLens Dataset*. It compares eight approaches to predicting future logged ratings and ranking unseen movies from a user's historical interactions.
 
-Phase 4 provides reproducible data preparation for both MovieLens releases, eight recommenders, and validation-based model selection. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
+The project provides reproducible data preparation for both MovieLens releases, eight recommenders, validation-based model selection, and the formal MovieLens 1M benchmark. See the [research specification](RESEARCH_SPEC.md), [experimental protocol](docs/experimental_protocol.md), and [roadmap](ROADMAP.md).
 
 ## Set up the environment
 
@@ -69,3 +69,7 @@ cinepredict-evaluate "data/processed/ml-latest-small/your-phase-2-run-directory"
 ```
 
 `metrics.csv` and `metrics.json` contain the selected validation variant for each task. `trial_metrics.json` and `tuning.json` keep all trials and hybrid ablations. The M6 run saves `learning_curves.csv`, `learning_curves.json`, and `learning_curves.png`. With `--development-test`, the command saves the selections before loading the Latest Small test file and writes `test_metrics.csv` and `test_metrics.json` separately. Selecting M7 also fits and evaluates the M1, M3, and M5 components it needs. [Phase 4 feature engineering, models, and tuning](docs/phase4_models.md)
+
+## Run the formal benchmark
+
+The Phase 5 runbook gives the commands for the 1M validation search, frozen test scoring, matched sparsity analysis, repeated seeds, and the Latest Small comparison. It also describes how to regenerate the CSV and JSON tables and the publication figure from finished runs. [Benchmark protocol and reproduction commands](docs/benchmark.md)

@@ -221,6 +221,35 @@ def test_phase4_runner_saves_trials_selected_metrics_and_neural_curves(tmp_path,
             assert scores(endpoint["variant"], task) == scores(pure, task)
 
 
+def test_formal_runner_archives_selection_before_holdout(tmp_path, example, monkeypatch):
+    pytest.importorskip("torch")
+    pytest.importorskip("xgboost")
+    from cinepredict.benchmark import run_benchmark
+    from cinepredict.data.prepared import load_frozen_test
+
+    prepared = _prepared(tmp_path / "prepared", *example, keep_test=True)
+    # This fixture contains a test rating but no reachable ranking positive.
+    configs = Path(__file__).resolve().parents[1] / "configs"
+    models = [f"M{index}" for index in range(8)]
+    selection = run_validation(prepared, configs / "phase4.toml", tmp_path / "validation", models)
+    results = tmp_path / "benchmark"
+
+    def verify_gate(directory, data):
+        evidence = json.loads(next(results.glob("*/frozen.json")).read_text())
+        assert evidence["selection_manifest"] == str(selection)
+        assert set(evidence["selections"]) == set(models)
+        return load_frozen_test(directory, data)
+
+    monkeypatch.setattr("cinepredict.benchmark.load_frozen_test", verify_gate)
+    path = run_benchmark(prepared, selection, configs / "benchmark.toml", results, "main")
+    manifest = json.loads(path.read_text())
+    assert manifest["status"] == "complete"
+    rows = json.loads(path.with_name("metrics.json").read_text())
+    assert {item["split"] for item in rows} == {"test"}
+    assert {item["model"] for item in rows} == set(models)
+    assert all(item["value"] is None for item in rows if item["metric"] == "ndcg")
+
+
 def test_development_holdout_opens_after_selection_is_saved(tmp_path, example, monkeypatch):
     from cinepredict.data.prepared import load_development_test
 

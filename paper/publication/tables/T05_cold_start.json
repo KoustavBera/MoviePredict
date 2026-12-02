@@ -1,0 +1,74 @@
+[
+  {
+    "model": "M0",
+    "known_user_known_movie": 0.9647545841051095,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.19527660680001413,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M1",
+    "known_user_known_movie": null,
+    "unknown_user_only": null,
+    "unknown_movie_only": null,
+    "both_unknown": null,
+    "known_user": 0.030698270013171488,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M2",
+    "known_user_known_movie": 0.9131814081878307,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.02576381694940842,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M3",
+    "known_user_known_movie": 0.919871121076177,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.12460618228562098,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M4",
+    "known_user_known_movie": 0.9387944073178127,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.13780156523170167,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M5",
+    "known_user_known_movie": 0.9391626846226614,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.1289996470537619,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M6",
+    "known_user_known_movie": 0.9147014720643839,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.15228908982778097,
+    "unknown_user": 0.3408246144780946
+  },
+  {
+    "model": "M7",
+    "known_user_known_movie": 0.919871121076177,
+    "unknown_user_only": 0.9739127383453319,
+    "unknown_movie_only": 0.9990240832378011,
+    "both_unknown": 1.36958922042025,
+    "known_user": 0.12460618228562098,
+    "unknown_user": 0.3408246144780946
+  }
+]

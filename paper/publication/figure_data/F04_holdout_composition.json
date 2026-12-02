@@ -1,0 +1,130 @@
+[
+  {
+    "dataset": "ml-1m",
+    "partition": "validation",
+    "cohort": "known_user_known_movie",
+    "events": 26246,
+    "total": 100020,
+    "fraction": 0.26240751849630073
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "validation",
+    "cohort": "unknown_movie_only",
+    "events": 15,
+    "total": 100020,
+    "fraction": 0.00014997000599880023
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "validation",
+    "cohort": "unknown_user_only",
+    "events": 73740,
+    "total": 100020,
+    "fraction": 0.737252549490102
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "validation",
+    "cohort": "both_unknown",
+    "events": 19,
+    "total": 100020,
+    "fraction": 0.0001899620075984803
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "test",
+    "cohort": "known_user_known_movie",
+    "events": 84804,
+    "total": 200041,
+    "fraction": 0.42393309371578825
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "test",
+    "cohort": "unknown_movie_only",
+    "events": 100,
+    "total": 200041,
+    "fraction": 0.0004998975210081933
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "test",
+    "cohort": "unknown_user_only",
+    "events": 115100,
+    "total": 200041,
+    "fraction": 0.5753820466804305
+  },
+  {
+    "dataset": "ml-1m",
+    "partition": "test",
+    "cohort": "both_unknown",
+    "events": 37,
+    "total": 200041,
+    "fraction": 0.00018496208277303153
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "validation",
+    "cohort": "known_user_known_movie",
+    "events": 1069,
+    "total": 10084,
+    "fraction": 0.10600952003173345
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "validation",
+    "cohort": "unknown_movie_only",
+    "events": 740,
+    "total": 10084,
+    "fraction": 0.07338357794525982
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "validation",
+    "cohort": "unknown_user_only",
+    "events": 7362,
+    "total": 10084,
+    "fraction": 0.7300674335581119
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "validation",
+    "cohort": "both_unknown",
+    "events": 913,
+    "total": 10084,
+    "fraction": 0.09053946846489488
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "test",
+    "cohort": "known_user_known_movie",
+    "events": 275,
+    "total": 20167,
+    "fraction": 0.013636138245648832
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "test",
+    "cohort": "unknown_movie_only",
+    "events": 596,
+    "total": 20167,
+    "fraction": 0.029553230525115288
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "test",
+    "cohort": "unknown_user_only",
+    "events": 14745,
+    "total": 20167,
+    "fraction": 0.7311449397530619
+  },
+  {
+    "dataset": "ml-latest-small",
+    "partition": "test",
+    "cohort": "both_unknown",
+    "events": 4551,
+    "total": 20167,
+    "fraction": 0.22566569147617394
+  }
+]

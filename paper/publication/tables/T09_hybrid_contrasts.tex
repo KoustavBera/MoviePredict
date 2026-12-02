@@ -1,0 +1,14 @@
+% Hybrid component and comparator contrasts
+% Differences are M7 minus comparator. Rating uses RMSE and ranking uses NDCG@10. Intervals use paired user resampling.
+\begin{tabular}{lrrrrrrr}
+\hline
+Task & Comparison & Model & M7 & Comparator & Difference & 95\% low & 95\% high \\
+\hline
+Rating & Validation choice & M2 & 0.95148 & 0.94875 & 0.00274 & -0.00146 & 0.00793 \\
+Rating & Pure SVD & M3 & 0.95148 & 0.95148 & 0.00000 & 0.00000 & 0.00000 \\
+Rating & Other component & M5 & 0.95148 & 0.95944 & -0.00796 & -0.01117 & -0.00485 \\
+Ranking & Validation choice & M0 & 0.22351 & 0.26186 & -0.03834 & -0.04584 & -0.03137 \\
+Ranking & Pure SVD & M3 & 0.22351 & 0.22351 & 0.00000 & 0.00000 & 0.00000 \\
+Ranking & Other component & M1 & 0.22351 & 0.17256 & 0.05095 & 0.04399 & 0.05755 \\
+\hline
+\end{tabular}

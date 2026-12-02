@@ -35,8 +35,10 @@ The 1M validation window spans roughly ten days. Its test window runs from Decem
 
 ## Phase 5 — Benchmark and robustness studies
 
-- **Deliverables** include the frozen 1M benchmark, rating and ranking comparison tables in CSV and JSON, resource and variability logs, cold-start and sparsity results, and publication figures in PDF and PNG.
-- **Acceptance** requires auditable test execution against frozen files and configurations. Include denominators, exclusions, seeds, selection metrics, and failures. Verify that a second aggregation of the same run artifacts reproduces the figures and tables. Interpret model differences and resource trade-offs in the report.
+- **Status** complete. The 1M validation search selected configurations before the benchmark loaded the test data. All eight models completed the applicable rating and ranking tasks, with cohorts, eligibility counts, resource measurements, and separate Latest Small results. [Reproduction and findings](docs/benchmark.md)
+- **Robustness** covers matched 100%, 50%, and 25% training retention, natural cold-start cohorts, hybrid component contrasts with paired user bootstrap intervals, and seed-42/43/44 variability for the stochastic fits.
+- **Primary findings** KNN has the lowest 1M MAE and RMSE. Popularity leads NDCG@10 and the content model leads coverage@10. On 1M, the selected hybrid reduces to SVD. The nearest competitors and the effects of training retention are documented in the benchmark report.
+- **Verification** confirmed frozen input fingerprints, common workload denominators, and complete trial logs. The CSV, JSON, PDF, and PNG outputs reproduced from a second aggregation of the saved runs.
 
 ## Phase 6 — Demonstration and research handoff
 

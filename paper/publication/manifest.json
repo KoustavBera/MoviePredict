@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "png_dpi": 320,
+  "figures": [
+    {
+      "id": "F01",
+      "title": "Chronological rating activity",
+      "kind": "measured",
+      "caption": "Cumulative event shares by saved partition. The date axes represent each release's own time range.",
+      "sources": [
+        "eda_1m_daily_chronology",
+        "eda_small_daily_chronology"
+      ],
+      "data": "figure_data/F01_chronology.json",
+      "pdf": "figures/F01_chronology.pdf",
+      "png": "figures/F01_chronology.png",
+      "latex_label": "fig:f01-chronology"
+    },
+    {
+      "id": "F02",
+      "title": "Training rating distributions",
+      "kind": "measured",
+      "caption": "Training rating frequencies divided by each release's training total, using its recorded star increments.",
+      "sources": [
+        "eda_1m_stats",
+        "eda_small_stats"
+      ],
+      "data": "figure_data/F02_rating_distribution.json",
+      "pdf": "figures/F02_rating_distribution.pdf",
+      "png": "figures/F02_rating_distribution.png",
+      "latex_label": "fig:f02-rating-distribution"
+    },
+    {
+      "id": "F03",
+      "title": "User and movie activity",
+      "kind": "measured",
+      "caption": "At event count x, the curve shows the proportion of training users or movies with at least x recorded ratings.",
+      "sources": [
+        "eda_1m_training_activity",
+        "eda_small_training_activity"
+      ],
+      "data": "figure_data/F03_activity.json",
+      "pdf": "figures/F03_activity.pdf",
+      "png": "figures/F03_activity.png",
+      "latex_label": "fig:f03-activity"
+    },
+    {
+      "id": "F04",
+      "title": "Holdout rating-event composition",
+      "kind": "measured",
+      "caption": "Validation and test rating events grouped by user and movie presence in the frozen training partition.",
+      "sources": [
+        "eda_1m_stats",
+        "eda_small_stats"
+      ],
+      "data": "figure_data/F04_holdout_composition.json",
+      "pdf": "figures/F04_holdout_composition.pdf",
+      "png": "figures/F04_holdout_composition.png",
+      "latex_label": "fig:f04-holdout-composition"
+    },
+    {
+      "id": "F05",
+      "title": "Primary rating prediction error",
+      "kind": "measured",
+      "caption": "Seed-42 pooled MAE and RMSE on the 1M test partition. Each point summarizes the full rating workload. M1 supports ranking only.",
+      "sources": [
+        "report_primary",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F05_rating_errors.json",
+      "pdf": "figures/F05_rating_errors.pdf",
+      "png": "figures/F05_rating_errors.png",
+      "latex_label": "fig:f05-rating-errors"
+    },
+    {
+      "id": "F06",
+      "title": "Primary ranking metrics across cutoffs",
+      "kind": "measured",
+      "caption": "Precision, Recall, NDCG, and Hit Rate across K = 5, 10, and 20 on the shared 1M test ranking workload.",
+      "sources": [
+        "report_primary",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F06_ranking_cutoffs.json",
+      "pdf": "figures/F06_ranking_cutoffs.pdf",
+      "png": "figures/F06_ranking_cutoffs.png",
+      "latex_label": "fig:f06-ranking-cutoffs"
+    },
+    {
+      "id": "F07",
+      "title": "Coverage–quality trade-off",
+      "kind": "measured",
+      "caption": "Coverage@10 uses the training catalog and all nonempty queries. NDCG@10 averages over eligible queries. Coincident points share a label.",
+      "sources": [
+        "report_primary",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F07_coverage_quality.json",
+      "pdf": "figures/F07_coverage_quality.pdf",
+      "png": "figures/F07_coverage_quality.png",
+      "latex_label": "fig:f07-coverage-quality"
+    },
+    {
+      "id": "F08",
+      "title": "Comparison across MovieLens releases",
+      "kind": "measured",
+      "caption": "Matched model IDs and task metrics for each release's separate test workload. Dataset and cohort contrasts are descriptive.",
+      "sources": [
+        "report_cross_dataset",
+        "main_1m_manifest",
+        "main_small_manifest"
+      ],
+      "data": "figure_data/F08_cross_dataset.json",
+      "pdf": "figures/F08_cross_dataset.pdf",
+      "png": "figures/F08_cross_dataset.png",
+      "latex_label": "fig:f08-cross-dataset"
+    },
+    {
+      "id": "F09",
+      "title": "Rating errors by training presence",
+      "kind": "measured",
+      "caption": "1M test MAE and RMSE by four mutually exclusive user/movie training-presence cohorts. Counts are events. Each panel uses its own color scale.",
+      "sources": [
+        "report_cold_start",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F09_errors_by_cohort.json",
+      "pdf": "figures/F09_errors_by_cohort.pdf",
+      "png": "figures/F09_errors_by_cohort.png",
+      "latex_label": "fig:f09-errors-by-cohort"
+    },
+    {
+      "id": "F10",
+      "title": "Ranking by user training presence",
+      "kind": "measured",
+      "caption": "1M NDCG@10 with eligible-user counts for known and unseen cohorts. Popularity supplies the common ordering for unseen users.",
+      "sources": [
+        "report_cold_start",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F10_ranking_by_cohort.json",
+      "pdf": "figures/F10_ranking_by_cohort.pdf",
+      "png": "figures/F10_ranking_by_cohort.png",
+      "latex_label": "fig:f10-ranking-by-cohort"
+    },
+    {
+      "id": "F11",
+      "title": "Fallback use by task",
+      "kind": "measured",
+      "caption": "Rating divides fallback predictions by rating events. Ranking divides fallback scores by scored candidate pairs. M0 directly scores popularity.",
+      "sources": [
+        "report_fallbacks",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F11_fallback_rates.json",
+      "pdf": "figures/F11_fallback_rates.pdf",
+      "png": "figures/F11_fallback_rates.png",
+      "latex_label": "fig:f11-fallback-rates"
+    },
+    {
+      "id": "F12",
+      "title": "Measured CPU cost",
+      "kind": "measured",
+      "caption": "Seconds for task-specific fit and one inference pass. M7 fit is assembly time and its component costs appear separately in T04.",
+      "sources": [
+        "report_efficiency",
+        "main_1m_manifest"
+      ],
+      "data": "figure_data/F12_cpu_efficiency.json",
+      "pdf": "figures/F12_cpu_efficiency.pdf",
+      "png": "figures/F12_cpu_efficiency.png",
+      "latex_label": "fig:f12-cpu-efficiency"
+    },
+    {
+      "id": "F13",
+      "title": "Accuracy under matched training sparsity",
+      "kind": "measured",
+      "caption": "Original full-training parameters are held fixed at 25%, 50%, and 100% of events. The warm ratings and eligible ranking cohort/candidates are fixed. M3 and M7 overlap.",
+      "sources": [
+        "report_sparsity",
+        "main_1m_manifest",
+        "sparsity_1m_manifest"
+      ],
+      "data": "figure_data/F13_training_sparsity.json",
+      "pdf": "figures/F13_training_sparsity.pdf",
+      "png": "figures/F13_training_sparsity.png",
+      "latex_label": "fig:f13-training-sparsity"
+    },
+    {
+      "id": "F14",
+      "title": "Variation across stochastic seeds",
+      "kind": "measured",
+      "caption": "Mean and one sample standard deviation from fits with seeds 42, 43, and 44 on the same 1M test split. Dots show individual seeds.",
+      "sources": [
+        "report_variability",
+        "main_1m_manifest",
+        "repeats_1m_manifest"
+      ],
+      "data": "figure_data/F14_seed_variation.json",
+      "pdf": "figures/F14_seed_variation.pdf",
+      "png": "figures/F14_seed_variation.png",
+      "latex_label": "fig:f14-seed-variation"
+    },
+    {
+      "id": "F15",
+      "title": "Hybrid validation weight sweep",
+      "kind": "measured",
+      "caption": "Each weight was scored on 1M validation. The hollow marker shows the choice frozen before opening the test labels.",
+      "sources": [
+        "validation_trials",
+        "validation_metrics",
+        "frozen_1m"
+      ],
+      "data": "figure_data/F15_hybrid_validation.json",
+      "pdf": "figures/F15_hybrid_validation.pdf",
+      "png": "figures/F15_hybrid_validation.png",
+      "latex_label": "fig:f15-hybrid-validation"
+    },
+    {
+      "id": "F16",
+      "title": "Hybrid test contrasts and uncertainty",
+      "kind": "measured",
+      "caption": "Hybrid minus comparator with paired 95% user-bootstrap percentile intervals. The axes are task-specific. The pure SVD contrast is zero under the frozen weight.",
+      "sources": [
+        "report_hybrid",
+        "main_1m_manifest",
+        "frozen_1m"
+      ],
+      "data": "figure_data/F16_hybrid_test_contrasts.json",
+      "pdf": "figures/F16_hybrid_test_contrasts.pdf",
+      "png": "figures/F16_hybrid_test_contrasts.png",
+      "latex_label": "fig:f16-hybrid-test-contrasts"
+    },
+    {
+      "id": "F17",
+      "title": "Neural learning curves",
+      "kind": "measured",
+      "caption": "Training-batch and validation RMSE from completed 1M tuning. The warm validation series requires both entities to appear in training.",
+      "sources": [
+        "validation_learning",
+        "validation_trials",
+        "validation_manifest"
+      ],
+      "data": "figure_data/F17_neural_learning.json",
+      "pdf": "figures/F17_neural_learning.pdf",
+      "png": "figures/F17_neural_learning.png",
+      "latex_label": "fig:f17-neural-learning"
+    },
+    {
+      "id": "D01",
+      "title": "CinePredict research architecture",
+      "kind": "conceptual",
+      "caption": "Conceptual module and data flow. Input, model and evaluation components reflect the repository implementation.",
+      "sources": [
+        "architecture_spec",
+        "prepare_code",
+        "feature_code",
+        "evaluator_code",
+        "benchmark_code"
+      ],
+      "data": "figure_data/D01_architecture.json",
+      "pdf": "figures/D01_architecture.pdf",
+      "png": "figures/D01_architecture.png",
+      "latex_label": "fig:d01-architecture"
+    },
+    {
+      "id": "D02",
+      "title": "Chronological evaluation protocol",
+      "kind": "conceptual",
+      "caption": "Conceptual order of training, validation selection, frozen test scoring, and robustness experiments. Box width represents layout only.",
+      "sources": [
+        "protocol",
+        "selection_code",
+        "benchmark_code",
+        "sparsity_code"
+      ],
+      "data": "figure_data/D02_methodology.json",
+      "pdf": "figures/D02_methodology.pdf",
+      "png": "figures/D02_methodology.png",
+      "latex_label": "fig:d02-methodology"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T01",
+      "title": "Dataset and split summary",
+      "caption": "Density uses distinct users and rated movies in each row's population.",
+      "sources": [
+        "eda_1m_stats",
+        "eda_small_stats"
+      ],
+      "csv": "tables/T01_dataset_splits.csv",
+      "json": "tables/T01_dataset_splits.json",
+      "tex": "tables/T01_dataset_splits.tex",
+      "latex_label": "tab:dataset_splits"
+    },
+    {
+      "id": "T02",
+      "title": "Primary MovieLens 1M scores",
+      "caption": "Seed 42. Lower MAE and RMSE are better. Coverage is a catalog share.",
+      "sources": [
+        "report_primary",
+        "main_1m_manifest"
+      ],
+      "csv": "tables/T02_primary_scores.csv",
+      "json": "tables/T02_primary_scores.json",
+      "tex": "tables/T02_primary_scores.tex",
+      "latex_label": "tab:primary_scores"
+    },
+    {
+      "id": "T03",
+      "title": "Ranking quality and coverage at all cutoffs",
+      "caption": "MovieLens 1M test. Ranking accuracy uses eligible queries and coverage uses all nonempty queries.",
+      "sources": [
+        "report_primary",
+        "main_1m_manifest"
+      ],
+      "csv": "tables/T03_ranking_cutoffs.csv",
+      "json": "tables/T03_ranking_cutoffs.json",
+      "tex": "tables/T03_ranking_cutoffs.tex",
+      "latex_label": "tab:ranking_cutoffs"
+    },
+    {
+      "id": "T04",
+      "title": "Computational efficiency",
+      "caption": "One timed pass. M7 fit measures assembly and components report the logged component fit sum.",
+      "sources": [
+        "report_efficiency",
+        "main_1m_manifest"
+      ],
+      "csv": "tables/T04_efficiency.csv",
+      "json": "tables/T04_efficiency.json",
+      "tex": "tables/T04_efficiency.tex",
+      "latex_label": "tab:efficiency"
+    },
+    {
+      "id": "T05",
+      "title": "Natural cold-start accuracy",
+      "caption": "The four rating columns show RMSE in stars. The last two columns show NDCG@10.",
+      "sources": [
+        "report_cold_start",
+        "main_1m_manifest"
+      ],
+      "csv": "tables/T05_cold_start.csv",
+      "json": "tables/T05_cold_start.json",
+      "tex": "tables/T05_cold_start.tex",
+      "latex_label": "tab:cold_start"
+    },
+    {
+      "id": "T06",
+      "title": "Matched sparsity endpoints",
+      "caption": "Warm rating events and ranking users/candidates are fixed. Retention is a share of original training events.",
+      "sources": [
+        "report_sparsity",
+        "main_1m_manifest",
+        "sparsity_1m_manifest"
+      ],
+      "csv": "tables/T06_sparsity.csv",
+      "json": "tables/T06_sparsity.json",
+      "tex": "tables/T06_sparsity.tex",
+      "latex_label": "tab:sparsity"
+    },
+    {
+      "id": "T07",
+      "title": "Repeated-seed test endpoints",
+      "caption": "The standard deviation is the sample SD across three fits on the same holdout.",
+      "sources": [
+        "report_variability",
+        "main_1m_manifest",
+        "repeats_1m_manifest"
+      ],
+      "csv": "tables/T07_seed_variability.csv",
+      "json": "tables/T07_seed_variability.json",
+      "tex": "tables/T07_seed_variability.tex",
+      "latex_label": "tab:seed_variability"
+    },
+    {
+      "id": "T08",
+      "title": "Held-out accuracy across releases",
+      "caption": "Cross-release differences are descriptive.",
+      "sources": [
+        "report_cross_dataset",
+        "main_1m_manifest",
+        "main_small_manifest"
+      ],
+      "csv": "tables/T08_cross_dataset.csv",
+      "json": "tables/T08_cross_dataset.json",
+      "tex": "tables/T08_cross_dataset.tex",
+      "latex_label": "tab:cross_dataset"
+    },
+    {
+      "id": "T09",
+      "title": "Hybrid component and comparator contrasts",
+      "caption": "Differences are M7 minus comparator. Rating uses RMSE and ranking uses NDCG@10. Intervals use paired user resampling.",
+      "sources": [
+        "report_hybrid",
+        "frozen_1m"
+      ],
+      "csv": "tables/T09_hybrid_contrasts.csv",
+      "json": "tables/T09_hybrid_contrasts.json",
+      "tex": "tables/T09_hybrid_contrasts.tex",
+      "latex_label": "tab:hybrid_contrasts"
+    }
+  ],
+  "sources": {
+    "report_manifest": {
+      "path": "results/phase5-report/manifest.json",
+      "sha256": "999e4937fa48e5a305e133b1d59d6cb690db95bfa8d5b8da0e35edded6cb5c00"
+    },
+    "main_1m_manifest": {
+      "path": "results/phase5-main-20261202T152041354332Z/manifest.json",
+      "sha256": "7ebd1b7ac6bdd47588e5d2ad15c78e8cd60d2ef7bb71b1280f187597104f1ee8"
+    },
+    "main_small_manifest": {
+      "path": "results/phase5-main-20261202T154234772006Z/manifest.json",
+      "sha256": "e96f74a924aefdf3868f86e17c10af0457a9316e1403d72cdbe5cc42c4acba74"
+    },
+    "sparsity_1m_manifest": {
+      "path": "results/phase5-sparsity-20261202T153104608979Z/manifest.json",
+      "sha256": "76f544c00c07f9ca8882df9961ea91f247f43e78c6cd317976432313ffff3c54"
+    },
+    "repeats_1m_manifest": {
+      "path": "results/phase5-repeats-20261202T153530856512Z/manifest.json",
+      "sha256": "f57b0879a22a24f1a9620ee15e91afd353a22b1b864bb707af1d665fed082f54"
+    },
+    "frozen_1m": {
+      "path": "results/phase5-main-20261202T152041354332Z/frozen.json",
+      "sha256": "866b5baebd6e7d38a501472b96a766b5c7c52aa8e9f60484bf7cd1dcf2142579"
+    },
+    "eda_1m_split": {
+      "path": "results/phase2-ml-1m-20261202T112750745224Z/split_manifest.json",
+      "sha256": "0ae317c4564ce32bec7d5c076f87b9baf1fe7ee0eb707e54e0eb5d65f4102d1c"
+    },
+    "frozen_small": {
+      "path": "results/phase5-main-20261202T154234772006Z/frozen.json",
+      "sha256": "87fc9f879c70cbeb73b50c4a06a3eefe5ec2e11455254b6cb5b637128c874622"
+    },
+    "eda_small_split": {
+      "path": "results/phase2-ml-latest-small-20261202T112651877361Z/split_manifest.json",
+      "sha256": "010c37f5c37df36c52d9f549dfda9d0de23966a5d1a7014719b900602d0450e9"
+    },
+    "frozen_sparsity": {
+      "path": "results/phase5-sparsity-20261202T153104608979Z/frozen.json",
+      "sha256": "68ba890a9ddd82b371c9571d6b7a2e95cf6ba2787d8ab9c4103fde951fc33c92"
+    },
+    "frozen_repeats": {
+      "path": "results/phase5-repeats-20261202T153530856512Z/frozen.json",
+      "sha256": "dcb9ab61a4be6ef05f8d3685e7b35d39f755a8f8f93bd837e5360b2c9ffff5fb"
+    },
+    "validation_manifest": {
+      "path": "results/phase4-validation-20261202T151321480330Z/manifest.json",
+      "sha256": "ac1e67966cfda195bbed4f9c9b751aa09df9b23a78df47c3352f02e8ec56f38f"
+    },
+    "eda_1m_stats": {
+      "path": "results/phase2-ml-1m-20261202T112750745224Z/dataset_statistics.json",
+      "sha256": "f6f80f15ed3fa7f9deed27959c9c992be51b8207417d8c5e3c71b9a2e92c50d4"
+    },
+    "eda_1m_daily_chronology": {
+      "path": "results/phase2-ml-1m-20261202T112750745224Z/daily_chronology.csv",
+      "sha256": "5ad3bd0daae5ab28f1bdc131890c6d61d6c7692366c95e0f62c90143daea93ac"
+    },
+    "eda_1m_training_activity": {
+      "path": "results/phase2-ml-1m-20261202T112750745224Z/training_activity.csv",
+      "sha256": "7c75bc228ee9de355eb65d72aa430d82a64b7c366112582e27644ad7e17700b2"
+    },
+    "eda_small_stats": {
+      "path": "results/phase2-ml-latest-small-20261202T112651877361Z/dataset_statistics.json",
+      "sha256": "287e6a8076e4952bc544ebcf0c5a75e30bca987f103592f0e2d5112d1643ab1a"
+    },
+    "eda_small_daily_chronology": {
+      "path": "results/phase2-ml-latest-small-20261202T112651877361Z/daily_chronology.csv",
+      "sha256": "5c834b3e30bbf7d46d3d38813f93135d8decc7dc1a7dfe2f73371e778cebc840"
+    },
+    "eda_small_training_activity": {
+      "path": "results/phase2-ml-latest-small-20261202T112651877361Z/training_activity.csv",
+      "sha256": "79bd1277f27259231a10276bd267ca3e762a7a8d9b23822314036f9acc763323"
+    },
+    "report_primary": {
+      "path": "results/phase5-report/primary.json",
+      "sha256": "e72691b60bff494c58c54982f4002ad9cd7b470d63636af8aa2a54c5a6f90d28"
+    },
+    "report_cross_dataset": {
+      "path": "results/phase5-report/cross_dataset.json",
+      "sha256": "64c16ed36ab72669ddb0d4260fa78fe25c7e1757a77401bc530a55a52b18acac"
+    },
+    "report_cold_start": {
+      "path": "results/phase5-report/cold_start.json",
+      "sha256": "137aad509a14d61e35b464cafe5f6088e1f9c499ff9ab2e9ba20a7af7435f9a7"
+    },
+    "report_fallbacks": {
+      "path": "results/phase5-report/fallbacks.json",
+      "sha256": "c4cb90cb455e166c089bd2224286022bcbe20d93628506d3aabf4b5b31f641dc"
+    },
+    "report_efficiency": {
+      "path": "results/phase5-report/efficiency.json",
+      "sha256": "bfc6fb5aeafcc0dc6de4a799159abafd806b6325fa09c7c2363dc192de7ba35e"
+    },
+    "report_sparsity": {
+      "path": "results/phase5-report/sparsity.json",
+      "sha256": "55901919a9c2251cbde9b3cfd612a5829f3d0cd9af3f02dd00c61be2f9d61cbd"
+    },
+    "report_variability": {
+      "path": "results/phase5-report/variability.json",
+      "sha256": "cded566d2467a9c55004803caccdfe4b4de0f3c1a53a865c041857eb904b4ce8"
+    },
+    "report_hybrid": {
+      "path": "results/phase5-report/hybrid.json",
+      "sha256": "0666b3b281ed404eaf90ad02a49ba3df1b270839a534bdacdfd8ba9065d90e74"
+    },
+    "validation_trials": {
+      "path": "results/phase4-validation-20261202T151321480330Z/tuning.json",
+      "sha256": "fc26750d3418bab2ecb145bc788ea94bdef303edf6979aa2e88b437f962e2357"
+    },
+    "validation_metrics": {
+      "path": "results/phase4-validation-20261202T151321480330Z/trial_metrics.json",
+      "sha256": "c120d18d885cad0364866ebe607bdc205207ce4e54f6b87cf48d01b1f4623448"
+    },
+    "validation_learning": {
+      "path": "results/phase4-validation-20261202T151321480330Z/learning_curves.json",
+      "sha256": "c49b3a8c534400b2f774b63fd6ee096439a40110b3aceb85701d7c784b77c1c2"
+    },
+    "architecture_spec": {
+      "path": "RESEARCH_SPEC.md",
+      "sha256": "9869e96c472f86e95b2140d777dba8829ccb9d4b272909d3d57675ab94cb07c6"
+    },
+    "protocol": {
+      "path": "docs/experimental_protocol.md",
+      "sha256": "c8b07da00a1f54afbc53056e6e1cb9415cfcd912a764dba0cd54b573ced4fa4e"
+    },
+    "prepare_code": {
+      "path": "src/cinepredict/prepare.py",
+      "sha256": "ea52e58ab00a9b938d48207d271a54688dcd00a2eed0c79e9a4cabccc5cbcea1"
+    },
+    "selection_code": {
+      "path": "src/cinepredict/evaluate.py",
+      "sha256": "de7295cb3d3d0dae4649fb9a6234cb62c940a52c8266e010c78a3a32d8f7ba92"
+    },
+    "benchmark_code": {
+      "path": "src/cinepredict/benchmark.py",
+      "sha256": "d45de201b50e2a2b8dfa10d1fe7226cf675ea8393601e15e4aebb213e8dd82f5"
+    },
+    "feature_code": {
+      "path": "src/cinepredict/features/historical.py",
+      "sha256": "b925517a293982ab45923f4b18c7e3803abd360fcad65c2892fae0073aaafa3b"
+    },
+    "evaluator_code": {
+      "path": "src/cinepredict/evaluation/scoring.py",
+      "sha256": "f87c0b96fcf53211e798835a1953d332f1313f34e843c6c0a7afd9d160a5fc7c"
+    },
+    "sparsity_code": {
+      "path": "src/cinepredict/evaluation/sparsity.py",
+      "sha256": "0ff0c9838a22e14783ba2ff2c30278dd93707f1099689a9e7bcba1eb17d5f4fc"
+    }
+  },
+  "output_sha256": {
+    "figure_data/F01_chronology.json": "1a2968494f94ffe47edd29874cf9af2b4b097b0780ceedfbda67b36b3a963e12",
+    "figures/F01_chronology.pdf": "c133b3a882a8936adb6d7b2e8e7a7384e159e241d6bf7b9beb701fdff55fb37d",
+    "figures/F01_chronology.png": "d269041cba57e1c24c90decccd28593817c85fb3b9a1025f6969c926da5ce351",
+    "figure_data/F02_rating_distribution.json": "1f69318124aaa7e850fa00e8d12bfe1494a11839075b6467c861b2b5b56ec2c8",
+    "figures/F02_rating_distribution.pdf": "c6a1a288dba7915692bb0dd0f9a2e99b3aea097594b32650969be94e2cacc335",
+    "figures/F02_rating_distribution.png": "1a1db72de82cf90cb6879133ac61e5e30602029226bad62cbe3a964c4ce19edd",
+    "figure_data/F03_activity.json": "8a07871e6fc8efafd28b50307d35215694592b90993cbfeb6b1f300ab09a5ed8",
+    "figures/F03_activity.pdf": "0f7c225d01a22acc5e6436003269f643ec7a62e7dd66302de1bc919d3e51c0d3",
+    "figures/F03_activity.png": "62154d9023477467532ead2a0a67a77b1242f9190b3fe2d3293648a4adae7dc8",
+    "figure_data/F04_holdout_composition.json": "856e794d0ec881c4a092c9f9eeb1f5de49be38f390c5c76a33c3698b17a8bca2",
+    "figures/F04_holdout_composition.pdf": "ebaba7b4fbd268eeeeac26ab84974cbcba67d66aeaf32c7592a01f0489af6e39",
+    "figures/F04_holdout_composition.png": "4a214f413702c83a2e7dcbc039961aa547634571118b99e0e27a32ae6b228df3",
+    "figure_data/F05_rating_errors.json": "5887c220010cd264b27967aa0aa0352b109a3a27fc19af52062b5306ac679c4a",
+    "figures/F05_rating_errors.pdf": "717fc1f480ac1418447ab450e2944ad4bdc9f723e39059fc784eee627e159513",
+    "figures/F05_rating_errors.png": "eb652b1f0f5b87814c24b2505a246df8b3558ff1df9aa5bda79f02949acf1e5a",
+    "figure_data/F06_ranking_cutoffs.json": "6ba4dcbd3ec3d59a96ecca1757bc84039089d10b461afe02e67236d58bf5e6c3",
+    "figures/F06_ranking_cutoffs.pdf": "10428c6b7df44be19a4e63b75bfcf9b57bdcf151eac2a1a2af25ab370506592d",
+    "figures/F06_ranking_cutoffs.png": "ac5080502b560f7f64129f8570db570561f43207dc6ce33c90977a0cee882a29",
+    "figure_data/F07_coverage_quality.json": "f2c957b1237a65c46c5fea99771eca4f7643c0d9a48715bad66bc958b598e462",
+    "figures/F07_coverage_quality.pdf": "c438ba7bf4617de39c68ce1f6d3dc56a93e7b0f880d6db23270c80017b9a0650",
+    "figures/F07_coverage_quality.png": "cfbcbcd9772eff68834ec2f0838fa811b81166ac2c7d10a2b7abcab752b3fcba",
+    "figure_data/F08_cross_dataset.json": "5ce4ab617a0caf685019f560c83703c23a292d96097c9e8f4e019e7d92c15019",
+    "figures/F08_cross_dataset.pdf": "567f3b571c5e7eb72fcb7aaab3b4e318973e605431ebab1c2e79f5037b019507",
+    "figures/F08_cross_dataset.png": "8996baf53b663c1282ed818327e4d2c32e2cf6897612cf04aae1b8fa09390959",
+    "figure_data/F09_errors_by_cohort.json": "e24e9720e03102581adab26cf6d3f0869b4f0c3c573590c34a0455a668042ea0",
+    "figures/F09_errors_by_cohort.pdf": "22e31424a81693e2d5d81815f891443496964250e027e7b729606f97fb695eab",
+    "figures/F09_errors_by_cohort.png": "9df27347ab2774c4499ac007146653b6344830dc6669c3b0f3cbe33155fb7a8d",
+    "figure_data/F10_ranking_by_cohort.json": "755a5b30623fc85843b452ee01af6ae2f43909589e8945b925cb19da2248a68c",
+    "figures/F10_ranking_by_cohort.pdf": "3b04633946114bf8aaec8b78fd0273b837320b28686ec4854e365d891fbebbf3",
+    "figures/F10_ranking_by_cohort.png": "ce1c603a62fd8634929c46f8d6cc7c0b52b5654581863240d6d98bdb7a88fd21",
+    "figure_data/F11_fallback_rates.json": "33222e634e990fda9e29331d4a0f6af7a643e51823736af90b24b0b1991e5596",
+    "figures/F11_fallback_rates.pdf": "27ba7099ee196b7ed9d9a3215ccff8975fb400d6c137e767d29d003e69e669c3",
+    "figures/F11_fallback_rates.png": "6183fbdcabd6a0f887a27305944ae85363504e5ced47a24f787d3b66c104bcb1",
+    "figure_data/F12_cpu_efficiency.json": "d2dfeb462edf0243d4bfad9956af521646ae5c78780e39b622e6af2c27b66423",
+    "figures/F12_cpu_efficiency.pdf": "cd89ec81f24a841fd62854f296cf342f1ddb2164187d58425abfb67c30dda259",
+    "figures/F12_cpu_efficiency.png": "4ec1386169e5f3d49bc60670381005b5bec9235e61b164a4462a091601a1e7a9",
+    "figure_data/F13_training_sparsity.json": "1ac7f6a1469a57c23615926925b9de19ee45b3130bd653a13eeb8c5a27715c63",
+    "figures/F13_training_sparsity.pdf": "f3db3ca0e944895747a167d7148bc58f0160d1443ce7d99fbb8d132bb84339bc",
+    "figures/F13_training_sparsity.png": "a04e57cb0e8081c3522bce20705f9b27e0703a1fe001b9eb11a545bd5798796c",
+    "figure_data/F14_seed_variation.json": "b3833662efaec82f7c085827f030fbe26924e83d43a4bafb546aa7b979df8cd3",
+    "figures/F14_seed_variation.pdf": "cbfb1e528980cbd6a738133ddc0b52dcde9172eb6398ef59597574ccedb95e5e",
+    "figures/F14_seed_variation.png": "20d90611c53fcab76335a293a3fedc1138a144554f1ce2835feed5724db6273b",
+    "figure_data/F15_hybrid_validation.json": "f4654fca99d6324ff0acc301e6af71e2ca79967f995f0a4f32ee50ab62f5c97a",
+    "figures/F15_hybrid_validation.pdf": "3e25d92915f7f4efe8b7854231a19a71edc091b91fc25460cce3d4db9c3691b8",
+    "figures/F15_hybrid_validation.png": "4ad2d5c68bfb2d70970a8266d266ecc3ab0211e17c42d0976fce8ff949bc2e01",
+    "figure_data/F16_hybrid_test_contrasts.json": "0666b3b281ed404eaf90ad02a49ba3df1b270839a534bdacdfd8ba9065d90e74",
+    "figures/F16_hybrid_test_contrasts.pdf": "142e69383ccad82fdb17d515c97db61f58e2e2fadcb9ae41d0ccfcd8738cf9b1",
+    "figures/F16_hybrid_test_contrasts.png": "e26a48383931310a19605ed501d3e56575f86cfa43cc98e937162c45fce2453c",
+    "figure_data/F17_neural_learning.json": "c49b3a8c534400b2f774b63fd6ee096439a40110b3aceb85701d7c784b77c1c2",
+    "figures/F17_neural_learning.pdf": "854c140dff3725f4bc2f52537233cdc5cff3e098d57608219784abe119cab215",
+    "figures/F17_neural_learning.png": "8ca40a2e5e8b2e5e5b3ba15e7bedb3953d92699488d111a4eec00897c987df5b",
+    "figure_data/D01_architecture.json": "d85bb2e63c6e634856ac4563100152538141b3bbf7a5ba15f76ec10e9c8f877c",
+    "figures/D01_architecture.pdf": "692cbde9f1ae4963ed2483bf98dd586e323fb121ab7181030fbeb46c390f75a7",
+    "figures/D01_architecture.png": "c88713ae54cfffe63c2dc246ffa2b83fc06ac590fa0ffa15d9d07b0d609c2acd",
+    "figure_data/D02_methodology.json": "579cfc4882e5f0cfc631b4d6392e2bb0772195e0ebca1e49e740be21cb915476",
+    "figures/D02_methodology.pdf": "6b42977e3cf50dfe45dc53251eeaa1b7be6257c371dfef39e6189bb0130e2e5e",
+    "figures/D02_methodology.png": "0b5fe4054b029c058c94969c1de9a8ca9d56d34bd3b505f2f04460a8642b0c3c",
+    "tables/T01_dataset_splits.csv": "c766ef8211a54322d7b72685a915645718b21797c8c14e9d21ed7a2eb17793a9",
+    "tables/T01_dataset_splits.json": "15d69bfcfe7d0c8c315761f72547250ee1aceac00892b50f507a8196df90cae4",
+    "tables/T01_dataset_splits.tex": "c5c2cee7f064c51f790dee5102fa6c48b4cb744e9f9c6f804225632529b436aa",
+    "tables/T02_primary_scores.csv": "8bfe98d6dc0527ad5a08d99a2af89c97fae84d84fe39628c255c698a160fe713",
+    "tables/T02_primary_scores.json": "c039ddb22a4f4b1c890dc75cdf6da0f263fe8fde179fec9f1cc5ef34e5b2bdff",
+    "tables/T02_primary_scores.tex": "7f28a333570c9ddccf31c9e41b2f74c3184ff2fea3fab4345d94f09797efe9a4",
+    "tables/T03_ranking_cutoffs.csv": "0fd2eac0383a0a45c4b4c7889b3324ac7b1d616e30c25b022f0c22798551fa9f",
+    "tables/T03_ranking_cutoffs.json": "42871baeee89c8ada8477feebc3f367099dca9af8451d59fa6aec3a20ab5244a",
+    "tables/T03_ranking_cutoffs.tex": "302a324eb88abb1a94b08d44f80ecf07e2aefdb137b8b45f64cfe55d1778addf",
+    "tables/T04_efficiency.csv": "28fe1d1211cd4aa92e3f288dba6e75f17ef6588af4ac3256374d692c880a296f",
+    "tables/T04_efficiency.json": "b3533c415df01d0b259d6e375e751b80fd0c5dbf1ce0c767e8aa53d9368d4ffe",
+    "tables/T04_efficiency.tex": "86b765b3bf08d8416db5e3be20d7e005b5a3b0fd87224d6223d13104d5c07040",
+    "tables/T05_cold_start.csv": "be3945f716611c8137dc792cabfc2309cb913cbbbf1a5cf21f9e16cf35e3b251",
+    "tables/T05_cold_start.json": "2d964356ffa4f2d6419f26e7699df74c6385192345cf07ef2a5486fc8242b412",
+    "tables/T05_cold_start.tex": "8611f61dc63b6dd9b0a91dcba5c842f6914d8cb4c0eea0719e5f6bce5e76cfe2",
+    "tables/T06_sparsity.csv": "893c866377aa0f26c622865e57a942dd66f171e77199df152c6f2172ca21cc23",
+    "tables/T06_sparsity.json": "b01a1b43e19d76bf4aeb8ed778af8ba4fed6983357aa20228a5f21adc25101cf",
+    "tables/T06_sparsity.tex": "dd6e6158b85b47a2fe5e628cc33f4160e0b3ca3b27497d44cbfc74e2fc153ede",
+    "tables/T07_seed_variability.csv": "07f69fe4a8a74b0edac7f9f25e084af0432397b91c7ed1496da818c1b14d401e",
+    "tables/T07_seed_variability.json": "f8e808be576da35acfdc0095668b37cb0e69e3e3468001176de59de3723de99b",
+    "tables/T07_seed_variability.tex": "dc69251efd16855a9b36358ceba045bd75e5d89460e81eac2e48fe80841320fb",
+    "tables/T08_cross_dataset.csv": "1002db3bd079aa8be074bbd79dfb200639c89c408e5ced137bafde6f0cdf7ce3",
+    "tables/T08_cross_dataset.json": "fbc831a5783ce7b8a9b653b663216739eb2be0eb1d9bbfc99fbefa1f7848efbf",
+    "tables/T08_cross_dataset.tex": "4efce1220b3f19888425fab78372bd9f0cc1977abc77211f6ac5c2bd61f2533c",
+    "tables/T09_hybrid_contrasts.csv": "7bf04db877b023b19b2844dabf0db5467725880c997cccc50c3fe80eada7d78c",
+    "tables/T09_hybrid_contrasts.json": "d91fc3ce37a354ccebe0ae186beb09559503372b480640c8a72a357fb308b4ff",
+    "tables/T09_hybrid_contrasts.tex": "31eeaf183ed852242317fb1dea8c1177e29446d4f39ce22a5bbed9a213fab460"
+  }
+}

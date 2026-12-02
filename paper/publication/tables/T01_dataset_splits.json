@@ -1,0 +1,66 @@
+[
+  {
+    "release": "MovieLens 1M",
+    "partition": "All",
+    "events": 1000209,
+    "users": 6040,
+    "rated_movies": 3706,
+    "density_percent": 4.468362562231285
+  },
+  {
+    "release": "MovieLens 1M",
+    "partition": "Train",
+    "events": 700148,
+    "users": 4870,
+    "rated_movies": 3633,
+    "density_percent": 3.957268276030071
+  },
+  {
+    "release": "MovieLens 1M",
+    "partition": "Validation",
+    "events": 100020,
+    "users": 945,
+    "rated_movies": 3367,
+    "density_percent": 3.143488857774572
+  },
+  {
+    "release": "MovieLens 1M",
+    "partition": "Test",
+    "events": 200041,
+    "users": 1783,
+    "rated_movies": 3511,
+    "density_percent": 3.195485448904836
+  },
+  {
+    "release": "Latest Small",
+    "partition": "All",
+    "events": 100836,
+    "users": 610,
+    "rated_movies": 9724,
+    "density_percent": 1.6999683055613624
+  },
+  {
+    "release": "Latest Small",
+    "partition": "Train",
+    "events": 70585,
+    "users": 453,
+    "rated_movies": 7056,
+    "density_percent": 2.2082876564901164
+  },
+  {
+    "release": "Latest Small",
+    "partition": "Validation",
+    "events": 10084,
+    "users": 84,
+    "rated_movies": 2995,
+    "density_percent": 4.008267747833691
+  },
+  {
+    "release": "Latest Small",
+    "partition": "Test",
+    "events": 20167,
+    "users": 116,
+    "rated_movies": 5651,
+    "density_percent": 3.0765076672422946
+  }
+]

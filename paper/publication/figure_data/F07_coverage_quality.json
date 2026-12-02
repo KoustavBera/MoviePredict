@@ -1,0 +1,58 @@
+[
+  {
+    "model": "M0",
+    "coverage": 0.0368841178089733,
+    "ndcg": 0.261855320868421,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M1",
+    "coverage": 0.2780071566198734,
+    "ndcg": 0.1725608316696573,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M2",
+    "coverage": 0.12881915772089184,
+    "ndcg": 0.16988356882688918,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M3",
+    "coverage": 0.06771263418662263,
+    "ndcg": 0.22351200314097497,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M4",
+    "coverage": 0.018717313515001378,
+    "ndcg": 0.23067135960888258,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M5",
+    "coverage": 0.016790531241398295,
+    "ndcg": 0.2258957445248244,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M6",
+    "coverage": 0.039911918524635284,
+    "ndcg": 0.2385317872557905,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  },
+  {
+    "model": "M7",
+    "coverage": 0.06771263418662263,
+    "ndcg": 0.22351200314097497,
+    "catalog_denominator": 3633,
+    "eligible_users": 1762
+  }
+]

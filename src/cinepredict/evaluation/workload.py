@@ -40,14 +40,25 @@ class EvaluationCases:
     ranking_counts: dict
 
 
-def build_cases(holdout: pd.DataFrame, snapshot: TrainingSnapshot, relevance: float) -> EvaluationCases:
+def build_cases(
+    holdout: pd.DataFrame, snapshot: TrainingSnapshot, relevance: float, *,
+    rating_events: pd.DataFrame | None = None, catalog_ids=None, query_users=None, eligible_only=False,
+) -> EvaluationCases:
     users = pd.Index(snapshot.users["user_id"])
     movies = pd.Index(snapshot.movies["movie_id"])
     catalog = np.arange(len(movies), dtype=np.int32)
+    if catalog_ids is not None:
+        catalog = catalog[movies.isin(catalog_ids)]
+    if rating_events is None:
+        rating_events = holdout
     rating_cases = RatingCases(
-        holdout["user_id"].to_numpy(), users.get_indexer(holdout["user_id"]),
-        movies.get_indexer(holdout["movie_id"]), holdout["rating"].to_numpy(),
+        rating_events["user_id"].to_numpy(), users.get_indexer(rating_events["user_id"]),
+        movies.get_indexer(rating_events["movie_id"]), rating_events["rating"].to_numpy(),
     )
+    if query_users is not None:
+        holdout = holdout[holdout["user_id"].isin(query_users)]
+    in_evaluation_catalog = np.zeros(len(movies), dtype=bool)
+    in_evaluation_catalog[catalog] = True
     queries = []
     outside_catalog = already_seen = 0
     for user_id, group in holdout.groupby("user_id", sort=True):
@@ -56,17 +67,19 @@ def build_cases(holdout: pd.DataFrame, snapshot: TrainingSnapshot, relevance: fl
         if user >= 0:
             start, stop = snapshot.observed.indptr[user:user + 2]
             seen = snapshot.observed.indices[start:stop]
-            available = np.ones(len(catalog), dtype=bool)
+            available = in_evaluation_catalog.copy()
             available[seen] = False
-            candidates = catalog[available]
+            candidates = np.flatnonzero(available).astype(np.int32)
         positives = group.loc[group["rating"] >= relevance, "movie_id"].unique()
         positives = movies.get_indexer(positives)
         in_catalog = positives >= 0
+        in_catalog[in_catalog] = in_evaluation_catalog[positives[in_catalog]]
         outside_catalog += int((~in_catalog).sum())
         known_positives = positives[in_catalog]
         relevant = np.intersect1d(known_positives, candidates, assume_unique=True)
         already_seen += len(known_positives) - len(relevant)
-        queries.append(RankingQuery(int(user_id), user, candidates, relevant))
+        if not eligible_only or len(relevant):
+            queries.append(RankingQuery(int(user_id), user, candidates, relevant))
 
     counts = {
         "holdout_users": len(queries),

@@ -1,0 +1,92 @@
+[
+  {
+    "trial": 1,
+    "variant": "M6-19bac8e639b8",
+    "epoch": 1,
+    "training_mse": 0.8838102913529672,
+    "training_rmse": 0.9401118504481087,
+    "validation_rmse": 0.9813827982366073,
+    "validation_warm_rmse": 0.9255841769148894
+  },
+  {
+    "trial": 1,
+    "variant": "M6-19bac8e639b8",
+    "epoch": 2,
+    "training_mse": 0.8080816739980693,
+    "training_rmse": 0.8989336315869316,
+    "validation_rmse": 0.9790750095982051,
+    "validation_warm_rmse": 0.9162229427440934
+  },
+  {
+    "trial": 1,
+    "variant": "M6-19bac8e639b8",
+    "epoch": 3,
+    "training_mse": 0.7850348742028218,
+    "training_rmse": 0.8860219377661153,
+    "validation_rmse": 0.9778065547483867,
+    "validation_warm_rmse": 0.911046150068447
+  },
+  {
+    "trial": 1,
+    "variant": "M6-19bac8e639b8",
+    "epoch": 4,
+    "training_mse": 0.7693642681098584,
+    "training_rmse": 0.8771341220758991,
+    "validation_rmse": 0.9772770943709076,
+    "validation_warm_rmse": 0.9088786001750199
+  },
+  {
+    "trial": 2,
+    "variant": "M6-b4ec1a0ffaec",
+    "epoch": 1,
+    "training_mse": 0.883800830583872,
+    "training_rmse": 0.9401068187093805,
+    "validation_rmse": 0.9814897631469772,
+    "validation_warm_rmse": 0.9260163023968377
+  },
+  {
+    "trial": 2,
+    "variant": "M6-b4ec1a0ffaec",
+    "epoch": 2,
+    "training_mse": 0.8144307870287391,
+    "training_rmse": 0.9024581912912858,
+    "validation_rmse": 0.979770140555874,
+    "validation_warm_rmse": 0.9190503587673379
+  },
+  {
+    "trial": 2,
+    "variant": "M6-b4ec1a0ffaec",
+    "epoch": 3,
+    "training_mse": 0.795631321057728,
+    "training_rmse": 0.891981682019159,
+    "validation_rmse": 0.9783939390088031,
+    "validation_warm_rmse": 0.9134461838352239
+  },
+  {
+    "trial": 2,
+    "variant": "M6-b4ec1a0ffaec",
+    "epoch": 4,
+    "training_mse": 0.7730904265830347,
+    "training_rmse": 0.8792556093554563,
+    "validation_rmse": 0.9774443964701484,
+    "validation_warm_rmse": 0.909563947022721
+  },
+  {
+    "trial": 2,
+    "variant": "M6-b4ec1a0ffaec",
+    "epoch": 5,
+    "training_mse": 0.7610184849454433,
+    "training_rmse": 0.8723637343135278,
+    "validation_rmse": 0.9772555421347928,
+    "validation_warm_rmse": 0.9087902831937797
+  },
+  {
+    "trial": 2,
+    "variant": "M6-b4ec1a0ffaec",
+    "epoch": 6,
+    "training_mse": 0.7506155155265104,
+    "training_rmse": 0.8663806989577448,
+    "validation_rmse": 0.9776900999281533,
+    "validation_warm_rmse": 0.9105697394128747
+  }
+]

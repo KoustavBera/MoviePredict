@@ -1,0 +1,172 @@
+{
+  "title": "Chronological evaluation protocol",
+  "subtitle": "Conceptual timeline. The boxes show the sequence of the partitions and have schematic widths.",
+  "boxes": [
+    [
+      0.05,
+      0.64,
+      0.25,
+      0.146,
+      "Training history",
+      [
+        "Earlier timestamp groups",
+        "Build one frozen snapshot"
+      ],
+      "#00796a"
+    ],
+    [
+      0.368,
+      0.64,
+      0.25,
+      0.146,
+      "Validation window",
+      [
+        "Later timestamp groups",
+        "Compare the ordered trials"
+      ],
+      "#2368a5"
+    ],
+    [
+      0.686,
+      0.64,
+      0.25,
+      0.146,
+      "Test window",
+      [
+        "Latest timestamp groups",
+        "Open after freezing selection"
+      ],
+      "#a94816"
+    ],
+    [
+      0.05,
+      0.37,
+      0.25,
+      0.146,
+      "Fit model variants",
+      [
+        "Use training-only histories",
+        "Tree features use earlier events"
+      ],
+      "#00796a"
+    ],
+    [
+      0.368,
+      0.37,
+      0.25,
+      0.146,
+      "Freeze configuration",
+      [
+        "Rating selects RMSE",
+        "Ranking selects NDCG@10"
+      ],
+      "#2368a5"
+    ],
+    [
+      0.686,
+      0.37,
+      0.25,
+      0.146,
+      "Score fixed models",
+      [
+        "Common candidates and cohorts",
+        "Test outcomes and timing"
+      ],
+      "#a94816"
+    ],
+    [
+      0.368,
+      0.11,
+      0.568,
+      0.146,
+      "Robustness experiments",
+      [
+        "Repeat prespecified fit seeds",
+        "Use nested training reductions with one matched cohort and seen-item mask"
+      ],
+      "#a94816"
+    ]
+  ],
+  "arrows": [
+    [
+      [
+        0.307,
+        0.713
+      ],
+      [
+        0.36,
+        0.713
+      ]
+    ],
+    [
+      [
+        0.625,
+        0.713
+      ],
+      [
+        0.678,
+        0.713
+      ]
+    ],
+    [
+      [
+        0.175,
+        0.63
+      ],
+      [
+        0.175,
+        0.525
+      ]
+    ],
+    [
+      [
+        0.495,
+        0.63
+      ],
+      [
+        0.495,
+        0.525
+      ]
+    ],
+    [
+      [
+        0.81,
+        0.63
+      ],
+      [
+        0.81,
+        0.525
+      ]
+    ],
+    [
+      [
+        0.307,
+        0.443
+      ],
+      [
+        0.36,
+        0.443
+      ]
+    ],
+    [
+      [
+        0.625,
+        0.443
+      ],
+      [
+        0.678,
+        0.443
+      ]
+    ],
+    [
+      [
+        0.81,
+        0.36
+      ],
+      [
+        0.81,
+        0.264
+      ]
+    ]
+  ]
+}
